@@ -175,8 +175,6 @@
     border-radius: 20px;
     font-weight: 600;
   }
-
-  /* Карточка прогресса */
   .focus-card {
     margin: 4px 16px 8px;
     background: var(--bg-card);
@@ -185,618 +183,234 @@
     padding: 10px 14px;
     box-shadow: var(--shadow);
   }
-
-  .focus-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .progress-ring-wrap {
-    position: relative;
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-  }
-
+  .focus-top { display: flex; align-items: center; gap: 12px; }
+  .progress-ring-wrap { position: relative; width: 44px; height: 44px; flex-shrink: 0; }
   .progress-ring-text {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.72rem;
-    font-weight: 800;
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 800;
   }
-
   .focus-input-wrap { flex: 1; }
-
   .focus-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--accent);
-    font-weight: 700;
-    margin-bottom: 3px;
-    display: flex;
-    justify-content: space-between;
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--accent); font-weight: 700; margin-bottom: 3px;
+    display: flex; justify-content: space-between;
   }
-
   .focus-input {
-    width: 100%;
-    border: none;
-    background: var(--bg-soft);
-    color: var(--text-main);
-    padding: 6px 10px;
-    border-radius: 10px;
-    font-size: 0.86rem;
-    outline: none;
+    width: 100%; border: none; background: var(--bg-soft); color: var(--text-main);
+    padding: 6px 10px; border-radius: 10px; font-size: 0.86rem; outline: none;
   }
 
   .day-toolbar {
-    display: flex;
-    gap: 6px;
-    padding: 2px 16px 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    display: flex; gap: 6px; padding: 2px 16px 8px; overflow-x: auto; scrollbar-width: none;
   }
   .day-toolbar::-webkit-scrollbar { display: none; }
 
   .chip-btn {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    color: var(--text-main);
-    padding: 6px 11px;
-    border-radius: 20px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+    background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main);
+    padding: 6px 11px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;
+    white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
   }
-
   .chip-btn.warn {
-    background: var(--holiday-bg);
-    border-color: var(--holiday-color);
-    color: var(--holiday-color);
+    background: var(--holiday-bg); border-color: var(--holiday-color); color: var(--holiday-color);
   }
 
-  /* Шкала тайм-блокинга (День) */
   .timeline-container {
-    margin: 0 16px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    position: relative;
-    overflow: hidden;
-    box-shadow: var(--shadow);
+    margin: 0 16px; background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg); position: relative; overflow: hidden; box-shadow: var(--shadow);
   }
-
   .timeline-grid { position: relative; width: 100%; }
-
   .hour-row {
-    height: var(--hour-height);
-    border-bottom: 1px dashed var(--border-color);
-    display: flex;
-    align-items: flex-start;
+    height: var(--hour-height); border-bottom: 1px dashed var(--border-color);
+    display: flex; align-items: flex-start;
   }
-
   .hour-label {
-    width: 48px;
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    padding: 4px 6px 0 8px;
-    font-weight: 600;
-    flex-shrink: 0;
-    user-select: none;
+    width: 48px; font-size: 0.72rem; color: var(--text-muted);
+    padding: 4px 6px 0 8px; font-weight: 600; flex-shrink: 0; user-select: none;
   }
-
   .hour-slot { flex: 1; height: 100%; cursor: pointer; }
 
   .now-line {
-    position: absolute;
-    left: 46px;
-    right: 0;
-    height: 2px;
-    background: var(--accent);
-    z-index: 15;
-    pointer-events: none;
+    position: absolute; left: 46px; right: 0; height: 2px;
+    background: var(--accent); z-index: 15; pointer-events: none;
   }
 
   .task-block {
-    position: absolute;
-    left: 50px;
-    right: 8px;
-    border-radius: var(--radius-md);
-    padding: 5px 8px;
-    border: 1px solid rgba(58, 42, 30, 0.18);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    z-index: 5;
+    position: absolute; left: 50px; right: 8px; border-radius: var(--radius-md);
+    padding: 5px 8px; border: 1px solid rgba(58, 42, 30, 0.18);
+    display: flex; flex-direction: column; overflow: hidden; z-index: 5;
   }
-
   .task-block.is-child {
-    left: 64px;
-    right: 14px;
-    z-index: 8;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    left: 64px; right: 14px; z-index: 8; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
   }
-
   .task-block.conflict {
     background-image: repeating-linear-gradient(
       -45deg, transparent, transparent 6px,
       rgba(180, 40, 30, 0.16) 6px, rgba(180, 40, 30, 0.16) 12px
     ) !important;
-    border: 1.5px dashed #C0392B !important;
-    z-index: 12;
+    border: 1.5px dashed #C0392B !important; z-index: 12;
   }
-
   .task-block.dragging {
-    opacity: 0.92;
-    box-shadow: 0 10px 24px rgba(0,0,0,0.28);
-    z-index: 30;
+    opacity: 0.92; box-shadow: 0 10px 24px rgba(0,0,0,0.28); z-index: 30;
   }
 
-  .task-header {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 20px;
-  }
-
+  .task-header { display: flex; align-items: center; gap: 5px; min-height: 20px; }
   .task-check {
-    width: 18px;
-    height: 18px;
-    border-radius: 5px;
-    border: 1.5px solid rgba(58, 42, 30, 0.5);
-    background: rgba(255, 255, 255, 0.72);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    cursor: pointer;
-    font-size: 0.75rem;
-    color: #2B1E14;
-    font-weight: 800;
+    width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid rgba(58, 42, 30, 0.5);
+    background: rgba(255, 255, 255, 0.72); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; cursor: pointer; font-size: 0.75rem; color: #2B1E14; font-weight: 800;
   }
-
   .task-title-text {
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: #2B1E14;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+    font-size: 0.84rem; font-weight: 700; color: #2B1E14; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; flex: 1; display: flex; align-items: center; gap: 4px;
   }
-
-  .task-done .task-title-text {
-    text-decoration: line-through;
-    opacity: 0.6;
-  }
-
-  .task-time-badge {
-    font-size: 0.68rem;
-    color: rgba(43, 30, 20, 0.82);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
+  .task-done .task-title-text { text-decoration: line-through; opacity: 0.6; }
+  .task-time-badge { font-size: 0.68rem; color: rgba(43, 30, 20, 0.82); font-weight: 600; white-space: nowrap; }
   .task-action-btn {
-    background: transparent;
-    border: none;
-    color: #2B1E14;
-    padding: 2px 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    opacity: 0.75;
+    background: transparent; border: none; color: #2B1E14; padding: 2px 5px;
+    cursor: pointer; display: flex; align-items: center; font-weight: 800; font-size: 1rem;
   }
-
   .drag-handle {
-    padding: 2px 4px;
-    color: rgba(43, 30, 20, 0.6);
-    font-size: 0.95rem;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
+    padding: 2px 4px; color: rgba(43, 30, 20, 0.6); font-size: 0.95rem;
+    cursor: grab; touch-action: none; user-select: none;
   }
-
-  .sub-checklist-inline {
-    margin-top: 3px;
-    padding-left: 4px;
-    font-size: 0.73rem;
-    color: #2B1E14;
-  }
+  .sub-checklist-inline { margin-top: 3px; padding-left: 4px; font-size: 0.73rem; color: #2B1E14; }
 
   .untimed-section {
-    margin: 12px 16px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    padding: 12px 14px;
-    box-shadow: var(--shadow);
+    margin: 12px 16px; background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg); padding: 12px 14px; box-shadow: var(--shadow);
   }
-
   .section-title {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    font-size: 0.85rem; font-weight: 700; color: var(--text-muted);
+    margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
   }
-
   .untimed-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: var(--radius-md);
-    margin-bottom: 6px;
-    border: 1px solid rgba(58, 42, 30, 0.14);
-    color: #2B1E14;
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+    border-radius: var(--radius-md); margin-bottom: 6px;
+    border: 1px solid rgba(58, 42, 30, 0.14); color: #2B1E14;
   }
 
-  /* ПРОПОРЦИОНАЛЬНАЯ СЕТКА НЕДЕЛИ */
-  .week-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    padding: 0 10px;
-  }
-
+  .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 0 10px; }
   .week-col {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    cursor: pointer;
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: var(--radius-md); display: flex; flex-direction: column; overflow: hidden; cursor: pointer;
   }
-
   .week-col.selected-day { border: 2px solid var(--accent); }
   .week-col.is-holiday { background: var(--holiday-bg); }
-
-  .week-col-head {
-    text-align: center;
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 5px 2px;
-    border-bottom: 1px solid var(--border-color);
-  }
-
+  .week-col-head { text-align: center; font-size: 0.7rem; font-weight: 700; padding: 5px 2px; border-bottom: 1px solid var(--border-color); }
   .week-col-head.holiday-text { color: var(--holiday-color); }
   .week-col-head.weekend-text { color: var(--weekend-color); }
-
-  .week-proportional-body {
-    position: relative;
-    height: 230px;
-    width: 100%;
-  }
-
+  .week-proportional-body { position: relative; height: 230px; width: 100%; }
   .week-prop-block {
-    position: absolute;
-    left: 2px;
-    right: 2px;
-    border-radius: 5px;
-    padding: 2px 3px;
-    font-size: 0.62rem;
-    font-weight: 700;
-    color: #2B1E14;
-    overflow: hidden;
-    line-height: 1.1;
+    position: absolute; left: 2px; right: 2px; border-radius: 5px; padding: 2px 3px;
+    font-size: 0.62rem; font-weight: 700; color: #2B1E14; overflow: hidden; line-height: 1.1;
     border: 1px solid rgba(58, 42, 30, 0.15);
   }
 
-  /* ПРОПОРЦИОНАЛЬНАЯ СЕТКА МЕСЯЦА */
   .month-weekdays {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    padding: 0 10px 4px;
-    text-align: center;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--text-muted);
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    padding: 0 10px 4px; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
   }
-
-  .month-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    padding: 0 10px;
-  }
-
+  .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 0 10px; }
   .month-cell {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    height: 76px;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
+    background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px;
+    height: 76px; position: relative; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
   }
-
   .month-cell.selected-day { border: 2px solid var(--accent); }
   .month-cell.other-month { opacity: 0.42; }
   .month-cell.is-holiday { background: var(--holiday-bg); }
-
   .month-day-num {
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 3px 5px 1px;
-    z-index: 3;
-    position: relative;
-    display: flex;
-    justify-content: space-between;
+    font-size: 0.72rem; font-weight: 800; padding: 3px 5px 1px; z-index: 3; position: relative;
+    display: flex; justify-content: space-between;
   }
-
   .month-day-num.holiday-text { color: var(--holiday-color); }
   .month-day-num.weekend-text { color: var(--weekend-color); }
-
-  .month-prop-area {
-    position: relative;
-    flex: 1;
-    width: 100%;
-  }
-
+  .month-prop-area { position: relative; flex: 1; width: 100%; }
   .month-prop-bar {
-    position: absolute;
-    left: 2px;
-    right: 2px;
-    border-radius: 4px;
-    padding: 0 3px;
-    font-size: 0.56rem;
-    font-weight: 700;
-    color: #2B1E14;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    position: absolute; left: 2px; right: 2px; border-radius: 4px; padding: 0 3px;
+    font-size: 0.56rem; font-weight: 700; color: #2B1E14;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  /* Нижняя карточка выбранного дня в Неделе / Месяце */
   .selected-day-drawer {
-    margin: 10px 10px 0;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    padding: 12px;
-    box-shadow: var(--shadow);
+    margin: 10px 10px 0; background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg); padding: 12px; box-shadow: var(--shadow);
   }
-  /* Нижняя панель навигации */
+
   .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--bg-card);
-    border-top: 1px solid var(--border-color);
-    display: flex;
-    justify-content: space-around;
-    padding: 8px 4px 10px;
-    z-index: 45;
-    box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-card);
+    border-top: 1px solid var(--border-color); display: flex; justify-content: space-around;
+    padding: 8px 4px 10px; z-index: 45; box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
   }
-
   .nav-item {
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    font-size: 0.72rem;
-    font-weight: 600;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-    flex: 1;
+    border: none; background: transparent; color: var(--text-muted); font-size: 0.72rem;
+    font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; flex: 1;
   }
-
   .nav-item.active { color: var(--accent); }
 
   .fab-add {
-    position: fixed;
-    right: 18px;
-    bottom: 74px;
-    width: 52px;
-    height: 52px;
-    border-radius: 17px;
-    background: var(--accent);
-    color: #FFFDF9;
-    border: none;
-    font-size: 1.6rem;
-    box-shadow: 0 6px 18px rgba(184, 107, 67, 0.38);
-    cursor: pointer;
-    z-index: 42;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: fixed; right: 18px; bottom: 74px; width: 52px; height: 52px; border-radius: 17px;
+    background: var(--accent); color: #FFFDF9; border: none; font-size: 1.6rem;
+    box-shadow: 0 6px 18px rgba(184, 107, 67, 0.38); cursor: pointer; z-index: 42;
+    display: flex; align-items: center; justify-content: center;
   }
 
   .card-box {
-    margin: 12px 16px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    padding: 14px;
-    box-shadow: var(--shadow);
+    margin: 12px 16px; background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow);
   }
 
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(25, 18, 12, 0.52);
-    z-index: 60;
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
+    position: fixed; inset: 0; background: rgba(25, 18, 12, 0.52);
+    z-index: 60; display: none; align-items: flex-end; justify-content: center;
   }
-
   .modal-backdrop.open { display: flex; }
-
   .modal-sheet {
-    background: var(--bg-card);
-    width: 100%;
-    max-width: 540px;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-top-left-radius: 24px;
-    border-top-right-radius: 24px;
-    padding: 18px 16px 26px;
+    background: var(--bg-card); width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+    border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 18px 16px 26px;
     box-shadow: 0 -8px 30px rgba(0,0,0,0.25);
   }
-
   .modal-title {
-    font-size: 1.06rem;
-    font-weight: 700;
-    margin: 0 0 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    font-size: 1.06rem; font-weight: 700; margin: 0 0 12px;
+    display: flex; justify-content: space-between; align-items: center;
   }
-
   .form-group { margin-bottom: 12px; }
-  .form-label {
-    display: block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-  }
-
+  .form-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
   .form-input, .form-select, .form-textarea {
-    width: 100%;
-    padding: 9px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-soft);
-    color: var(--text-main);
-    font-size: 0.9rem;
-    outline: none;
+    width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border-color);
+    background: var(--bg-soft); color: var(--text-main); font-size: 0.9rem; outline: none;
   }
-
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-  .palette-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
-    margin-top: 4px;
-  }
-
-  .color-dot {
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: 12px;
-    border: 2px solid transparent;
-    cursor: pointer;
-  }
-  .color-dot.selected {
-    border-color: var(--text-main);
-    transform: scale(1.08);
-  }
-
-  .icon-picker-grid {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 4px;
-  }
-
+  .palette-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 4px; }
+  .color-dot { width: 100%; aspect-ratio: 1; border-radius: 12px; border: 2px solid transparent; cursor: pointer; }
+  .color-dot.selected { border-color: var(--text-main); transform: scale(1.08); }
+  .icon-picker-grid { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
   .icon-pick-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-soft);
-    color: var(--text-main);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border-color);
+    background: var(--bg-soft); color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
-  .icon-pick-btn.selected {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #FFFDF9;
-  }
-
+  .icon-pick-btn.selected { border-color: var(--accent); background: var(--accent); color: #FFFDF9; }
   .btn-primary {
-    width: 100%;
-    padding: 12px;
-    border-radius: 14px;
-    border: none;
-    background: var(--accent);
-    color: #FFFDF9;
-    font-size: 0.95rem;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 6px;
+    width: 100%; padding: 12px; border-radius: 14px; border: none; background: var(--accent);
+    color: #FFFDF9; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 6px;
   }
-
   .btn-secondary {
-    padding: 8px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-soft);
-    color: var(--text-main);
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+    padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-soft);
+    color: var(--text-main); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
   }
-
-  /* Меню действий задачи (три точки) */
   .action-list-btn {
-    width: 100%;
-    padding: 12px 14px;
-    border: none;
-    background: transparent;
-    color: var(--text-main);
-    font-size: 0.94rem;
-    font-weight: 600;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid var(--border-color);
-    cursor: pointer;
+    width: 100%; padding: 12px 14px; border: none; background: transparent; color: var(--text-main);
+    font-size: 0.94rem; font-weight: 600; text-align: left; display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--border-color); cursor: pointer;
   }
   .action-list-btn:last-child { border-bottom: none; }
   .action-list-btn.danger { color: var(--holiday-color); }
-
   .weekday-pills { display: flex; gap: 4px; }
   .w-pill {
-    flex: 1;
-    padding: 7px 0;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-soft);
-    color: var(--text-main);
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-align: center;
-    cursor: pointer;
+    flex: 1; padding: 7px 0; border-radius: 10px; border: 1px solid var(--border-color);
+    background: var(--bg-soft); color: var(--text-main); font-size: 0.78rem; font-weight: 700; text-align: center; cursor: pointer;
   }
-  .w-pill.active {
-    background: var(--accent);
-    color: #FFFDF9;
-    border-color: var(--accent);
-  }
-
+  .w-pill.active { background: var(--accent); color: #FFFDF9; border-color: var(--accent); }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -809,7 +423,7 @@
       MyPlanner
     </div>
     <div style="display:flex; gap:6px; align-items:center;">
-      <div class="progress-ring-wrap" style="width:32px;height:32px;" title="Прогресс дня">
+      <div class="progress-ring-wrap" style="width:32px;height:32px;">
         <svg width="32" height="32" viewBox="0 0 36 36">
           <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3.5" />
           <circle id="miniProgressCircle" cx="18" cy="18" r="14" fill="none" stroke="#E8CFA6" stroke-width="3.5"
@@ -818,8 +432,8 @@
         <div class="progress-ring-text" id="miniProgressText" style="font-size:0.56rem;color:#FAF7F2;">0%</div>
       </div>
       <button class="icon-btn" onclick="goToday()">Сегодня</button>
-      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Тема"></button>
-      <button class="icon-btn" onclick="openSettings()" aria-label="Настройки">
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn"></button>
+      <button class="icon-btn" onclick="openSettings()">
         <svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.15"/></svg>
       </button>
     </div>
@@ -840,7 +454,6 @@
     <button class="date-nav-btn" onclick="shiftDate(1)">›</button>
   </div>
 
-  <!-- Фокус дня (показывается в режиме День) -->
   <div class="focus-card" id="focusCard">
     <div class="focus-top">
       <div class="progress-ring-wrap">
@@ -861,7 +474,6 @@
     </div>
   </div>
 
-  <!-- Инструменты режима День -->
   <div class="day-toolbar" id="dayToolbar">
     <button class="chip-btn hidden warn" id="unlockPastBtn" onclick="toggleUnlockPast()">Разблокировать день</button>
     <button class="chip-btn" onclick="shiftDayTasks(15)">+15 мин</button>
@@ -876,7 +488,6 @@
     <button class="chip-btn" onclick="changeZoom(-12)">Масштаб −</button>
   </div>
 
-  <!-- Вид: ДЕНЬ -->
   <div id="view-day">
     <div class="timeline-container">
       <div class="timeline-grid" id="timelineGrid"></div>
@@ -890,12 +501,10 @@
     </div>
   </div>
 
-  <!-- Вид: НЕДЕЛЯ -->
   <div id="view-week" class="hidden">
     <div class="week-grid" id="weekGrid"></div>
   </div>
 
-  <!-- Вид: МЕСЯЦ -->
   <div id="view-month" class="hidden">
     <div class="month-weekdays">
       <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div>
@@ -904,15 +513,11 @@
     <div class="month-grid" id="monthGrid"></div>
   </div>
 
-  <!-- Нижняя выезжающая карточка выбранного дня (для Недели и Месяца) -->
   <div class="selected-day-drawer hidden" id="selectedDayDrawer">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;">
       <b id="drawerDateTitle" style="font-size:0.95rem;">Выбранный день</b>
       <div style="display:flex;gap:6px;">
-        <button class="btn-secondary" style="padding:5px 9px;" onclick="openDayTagModal()">
-          <svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-          Метка и фон
-        </button>
+        <button class="btn-secondary" style="padding:5px 9px;" onclick="openDayTagModal()">Метка и фон</button>
         <button class="btn-secondary" style="padding:5px 9px;" onclick="switchCalView('day')">Шкала дня</button>
       </div>
     </div>
@@ -920,7 +525,6 @@
   </div>
 </div>
 
-<!-- ВКЛАДКА 2: ПАПКИ -->
 <div id="tab-folders" class="hidden">
   <div class="card-box">
     <div class="section-title">
@@ -931,7 +535,6 @@
   </div>
 </div>
 
-<!-- ВКЛАДКА 3: ШАБЛОНЫ -->
 <div id="tab-templates" class="hidden">
   <div class="card-box">
     <div class="section-title">
@@ -940,7 +543,6 @@
     </div>
     <div id="cyclesList"></div>
   </div>
-
   <div class="card-box">
     <div class="section-title">
       <span>Быстрые шаблоны событий</span>
@@ -950,7 +552,6 @@
   </div>
 </div>
 
-<!-- ВКЛАДКА 4: ТЕГИ -->
 <div id="tab-tags" class="hidden">
   <div class="card-box">
     <div class="section-title"><span>Теги и события года</span></div>
@@ -960,7 +561,7 @@
   </div>
 </div>
 
-<button class="fab-add" onclick="openTaskModal()" aria-label="Добавить">+</button>
+<button class="fab-add" onclick="openTaskModal()">+</button>
 
 <nav class="bottom-nav">
   <button class="nav-item active" onclick="switchMainTab('calendar', this)">
@@ -983,30 +584,12 @@
 <div class="modal-backdrop" id="taskActionsModal" onclick="if(event.target===this)closeModal('taskActionsModal')">
   <div class="modal-sheet" style="padding:10px 0 20px;">
     <div style="padding:6px 16px 10px;font-weight:700;border-bottom:1px solid var(--border-color);" id="actionSheetTitle">Задача</div>
-    <button class="action-list-btn" onclick="actEditTask()">
-      <svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-      Редактировать
-    </button>
-    <button class="action-list-btn" onclick="actAddSubtask()">
-      <svg class="svg-ic" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      Добавить подзадачу внутрь
-    </button>
-    <button class="action-list-btn" onclick="actTogglePin()">
-      <svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-      <span id="actPinLabel">Закрепить</span>
-    </button>
-    <button class="action-list-btn" onclick="actMoveTomorrow()">
-      <svg class="svg-ic" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-      Перенести на завтра
-    </button>
-    <button class="action-list-btn" onclick="actOpenCopy()">
-      <svg class="svg-ic" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      Копировать на другие дни
-    </button>
-    <button class="action-list-btn danger" onclick="actDeleteTask()">
-      <svg class="svg-ic" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-      Удалить
-    </button>
+    <button class="action-list-btn" onclick="actEditTask()">Редактировать</button>
+    <button class="action-list-btn" onclick="actAddSubtask()">Добавить подзадачу внутрь</button>
+    <button class="action-list-btn" onclick="actTogglePin()"><span id="actPinLabel">Закрепить</span></button>
+    <button class="action-list-btn" onclick="actMoveTomorrow()">Перенести на завтра</button>
+    <button class="action-list-btn" onclick="actOpenCopy()">Копировать на другие дни</button>
+    <button class="action-list-btn danger" onclick="actDeleteTask()">Удалить</button>
   </div>
 </div>
 
@@ -1691,7 +1274,6 @@ function startDragTask(e, taskId) {
   window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerup', onUp);
 }
-
 function renderWeekView() {
   const grid = document.getElementById('weekGrid');
   grid.innerHTML = '';
@@ -1811,6 +1393,7 @@ function renderSelectedDayDrawer() {
     </div>
   `).join('');
 }
+
 function openTaskActions(taskId) {
   actionTargetTaskId = taskId;
   const t = getTasksForDate(currentDateStr).find(x => x.id === taskId);
@@ -1820,63 +1403,39 @@ function openTaskActions(taskId) {
   document.getElementById('taskActionsModal').classList.add('open');
 }
 
-function actEditTask() {
-  closeModal('taskActionsModal');
-  openTaskModal(actionTargetTaskId);
-}
-
+function actEditTask() { closeModal('taskActionsModal'); openTaskModal(actionTargetTaskId); }
 function actAddSubtask() {
   closeModal('taskActionsModal');
   openTaskModal(null, false, '');
   document.getElementById('taskParentSelect').value = actionTargetTaskId;
   onParentChange();
 }
-
 function actTogglePin() {
   const t = getTasksForDate(currentDateStr).find(x => x.id === actionTargetTaskId);
-  if (t) {
-    const real = materializeTask(t);
-    real.pinned = !real.pinned;
-    saveAppState();
-    renderAll();
-  }
+  if (t) { const real = materializeTask(t); real.pinned = !real.pinned; saveAppState(); renderAll(); }
   closeModal('taskActionsModal');
 }
-
 function actMoveTomorrow() {
   const t = getTasksForDate(currentDateStr).find(x => x.id === actionTargetTaskId);
   if (t) {
-    const next = new Date(parseISODate(currentDateStr));
-    next.setDate(next.getDate() + 1);
-    const real = materializeTask(t);
-    real.date = toISODate(next);
-    saveAppState();
-    renderAll();
+    const next = new Date(parseISODate(currentDateStr)); next.setDate(next.getDate() + 1);
+    const real = materializeTask(t); real.date = toISODate(next); saveAppState(); renderAll();
   }
   closeModal('taskActionsModal');
 }
-
 function actOpenCopy() {
-  closeModal('taskActionsModal');
-  tempQuickCopyDates = [];
-  renderQuickCopyDates();
+  closeModal('taskActionsModal'); tempQuickCopyDates = []; renderQuickCopyDates();
   document.getElementById('copyDatesModal').classList.add('open');
 }
-
 function addQuickCopyDate() {
   const val = document.getElementById('quickCopyDateInput').value;
-  if (val && !tempQuickCopyDates.includes(val)) {
-    tempQuickCopyDates.push(val);
-    renderQuickCopyDates();
-  }
+  if (val && !tempQuickCopyDates.includes(val)) { tempQuickCopyDates.push(val); renderQuickCopyDates(); }
 }
-
 function renderQuickCopyDates() {
   document.getElementById('quickCopyDatesList').innerHTML = tempQuickCopyDates.map((d, i) =>
     `<span class="chip-btn">${d} <b onclick="tempQuickCopyDates.splice(${i},1);renderQuickCopyDates()">✕</b></span>`
   ).join('');
 }
-
 function executeQuickCopy() {
   const src = getTasksForDate(currentDateStr).find(x => x.id === actionTargetTaskId);
   if (!src) return;
@@ -1888,16 +1447,9 @@ function executeQuickCopy() {
       }));
     }
   });
-  saveAppState();
-  closeModal('copyDatesModal');
-  renderAll();
+  saveAppState(); closeModal('copyDatesModal'); renderAll();
 }
-
-function actDeleteTask() {
-  closeModal('taskActionsModal');
-  editingTaskId = actionTargetTaskId;
-  deleteCurrentTask();
-}
+function actDeleteTask() { closeModal('taskActionsModal'); editingTaskId = actionTargetTaskId; deleteCurrentTask(); }
 
 function shiftDayTasks(deltaMin) {
   if (isDateLocked(currentDateStr)) return alert('День заблокирован.');
@@ -1922,15 +1474,13 @@ function shiftDayTasks(deltaMin) {
       real.end = minToTime(timeToMin(real.end) + deltaMin);
     }
   });
-  saveAppState();
-  renderAll();
+  saveAppState(); renderAll();
 }
 
 function carryOverUnfinished() {
   const tasks = getTasksForDate(currentDateStr).filter(t => !t.done);
   if (!tasks.length) return;
-  const next = new Date(parseISODate(currentDateStr));
-  next.setDate(next.getDate() + 1);
+  const next = new Date(parseISODate(currentDateStr)); next.setDate(next.getDate() + 1);
   const nextStr = toISODate(next);
   tasks.forEach(t => {
     state.tasks.push(Object.assign({}, t, {
@@ -1938,8 +1488,7 @@ function carryOverUnfinished() {
       date: nextStr, isVirtual: false, sourceVirtId: null
     }));
   });
-  saveAppState();
-  alert(`Перенесено на ${nextStr}: ${tasks.length}`);
+  saveAppState(); alert(`Перенесено на ${nextStr}: ${tasks.length}`);
 }
 
 function buildPalette(containerId, currentVal, onSelect) {
@@ -1951,39 +1500,30 @@ function buildPalette(containerId, currentVal, onSelect) {
     dot.style.backgroundColor = hex;
     dot.onclick = () => {
       wrap.querySelectorAll('.color-dot').forEach(x => x.classList.remove('selected'));
-      dot.classList.add('selected');
-      onSelect(hex);
+      dot.classList.add('selected'); onSelect(hex);
     };
     wrap.appendChild(dot);
   });
 }
 
 function renderIconPicker() {
-  const wrap = document.getElementById('taskIconPicker');
-  wrap.innerHTML = Object.entries(TASK_ICONS).map(([key, svg]) => `
+  document.getElementById('taskIconPicker').innerHTML = Object.entries(TASK_ICONS).map(([key, svg]) => `
     <button type="button" class="icon-pick-btn ${selectedTaskIcon === key ? 'selected' : ''}"
-            onclick="selectedTaskIcon='${key}';renderIconPicker()">
-      ${svg || '—'}
-    </button>
+            onclick="selectedTaskIcon='${key}';renderIconPicker()">${svg || '—'}</button>
   `).join('');
 }
 
 function openTaskModal(taskId = null, forceUntimed = false, folderId = '') {
   if (isDateLocked(currentDateStr) && !folderId) return alert('День заблокирован.');
-  editingTaskId = taskId;
-  tempChecklist = [];
-  tempAttachments = [];
+  editingTaskId = taskId; tempChecklist = []; tempAttachments = [];
 
   document.getElementById('taskPresetSelect').innerHTML = '<option value="">— Своя задача —</option>' +
     state.presets.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
-
   const dayTasks = getTasksForDate(currentDateStr).filter(t => !t.parentId && t.id !== taskId && !t.untimed);
   document.getElementById('taskParentSelect').innerHTML = '<option value="">— Самостоятельная задача —</option>' +
     dayTasks.map(t => `<option value="${t.id}">${t.title}</option>`).join('');
-
   document.getElementById('taskFolderSelect').innerHTML = '<option value="">— В календарь —</option>' +
     state.folders.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
-
   document.getElementById('quickDurationBtns').innerHTML = state.settings.quickDurations.map(m =>
     `<button type="button" class="btn-secondary" onclick="applyQuickDuration(${m})">${m} мин</button>`
   ).join('');
@@ -2026,11 +1566,7 @@ function openTaskModal(taskId = null, forceUntimed = false, folderId = '') {
     document.getElementById('deleteTaskBtn').classList.add('hidden');
   }
 
-  toggleTimeFields();
-  renderRepeatOptions();
-  renderChecklistEditor();
-  renderAttachments();
-  renderIconPicker();
+  toggleTimeFields(); renderRepeatOptions(); renderChecklistEditor(); renderAttachments(); renderIconPicker();
   buildPalette('taskPalette', selectedTaskColor, c => { selectedTaskColor = c; });
   document.getElementById('taskModal').classList.add('open');
 }
@@ -2040,36 +1576,23 @@ function quickCreateAt(hhStr) {
   document.getElementById('taskStart').value = hhStr;
   document.getElementById('taskEnd').value = minToTime(timeToMin(hhStr) + 60);
 }
-
 function applyPresetToForm() {
-  const pid = document.getElementById('taskPresetSelect').value;
-  const p = state.presets.find(x => x.id === pid);
+  const p = state.presets.find(x => x.id === document.getElementById('taskPresetSelect').value);
   if (!p) return;
-  document.getElementById('taskTitle').value = p.title;
-  selectedTaskColor = p.color;
+  document.getElementById('taskTitle').value = p.title; selectedTaskColor = p.color;
   buildPalette('taskPalette', selectedTaskColor, c => { selectedTaskColor = c; });
   applyQuickDuration(p.duration);
 }
-
 function applyQuickDuration(mins) {
   const s = document.getElementById('taskStart').value || '09:00';
   document.getElementById('taskEnd').value = minToTime(timeToMin(s) + Number(mins));
 }
-
 function onParentChange() {
-  const pid = document.getElementById('taskParentSelect').value;
-  if (!pid) return;
+  const pid = document.getElementById('taskParentSelect').value; if (!pid) return;
   const parent = getTasksForDate(currentDateStr).find(t => t.id === pid);
-  if (parent) {
-    selectedTaskColor = lightenHex(parent.color || VINTAGE_PALETTE[0], 0.3);
-    buildPalette('taskPalette', selectedTaskColor, c => { selectedTaskColor = c; });
-  }
+  if (parent) { selectedTaskColor = lightenHex(parent.color || VINTAGE_PALETTE[0], 0.3); buildPalette('taskPalette', selectedTaskColor, c => { selectedTaskColor = c; }); }
 }
-
-function toggleTimeFields() {
-  document.getElementById('timeFieldsWrap').classList.toggle('hidden', document.getElementById('taskUntimedCheck').checked);
-}
-
+function toggleTimeFields() { document.getElementById('timeFieldsWrap').classList.toggle('hidden', document.getElementById('taskUntimedCheck').checked); }
 function renderRepeatOptions() {
   const type = document.getElementById('repeatType').value;
   document.getElementById('repeatDetails').classList.toggle('hidden', type === 'none');
@@ -2079,15 +1602,10 @@ function renderRepeatOptions() {
   document.getElementById('repeatBirthYearRow').classList.toggle('hidden', type !== 'yearly');
   document.getElementById('repeatFrom').value = document.getElementById('taskDate').value || currentDateStr;
 }
-
 function addCheckItemToEditor() {
-  const inp = document.getElementById('newCheckItemText');
-  if (!inp.value.trim()) return;
-  tempChecklist.push({ text: inp.value.trim(), done: false });
-  inp.value = '';
-  renderChecklistEditor();
+  const inp = document.getElementById('newCheckItemText'); if (!inp.value.trim()) return;
+  tempChecklist.push({ text: inp.value.trim(), done: false }); inp.value = ''; renderChecklistEditor();
 }
-
 function renderChecklistEditor() {
   document.getElementById('checklistEditor').innerHTML = tempChecklist.map((item, idx) => `
     <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
@@ -2097,10 +1615,8 @@ function renderChecklistEditor() {
     </div>
   `).join('');
 }
-
 function handleFileAttach(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
     if (file.type.startsWith('image/')) {
@@ -2108,21 +1624,16 @@ function handleFileAttach(e) {
       img.onload = () => {
         const canvas = document.createElement('canvas');
         const scale = Math.min(1, 800 / Math.max(img.width, img.height));
-        canvas.width = img.width * scale;
-        canvas.height = img.height * scale;
+        canvas.width = img.width * scale; canvas.height = img.height * scale;
         canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
         tempAttachments.push({ name: file.name, type: 'image', data: canvas.toDataURL('image/jpeg', 0.72) });
         renderAttachments();
       };
       img.src = ev.target.result;
-    } else {
-      tempAttachments.push({ name: file.name, type: 'file', data: ev.target.result });
-      renderAttachments();
-    }
+    } else { tempAttachments.push({ name: file.name, type: 'file', data: ev.target.result }); renderAttachments(); }
   };
   reader.readAsDataURL(file);
 }
-
 function renderAttachments() {
   document.getElementById('attachedFilesList').innerHTML = tempAttachments.map((a, idx) =>
     a.type === 'image'
@@ -2134,25 +1645,16 @@ function renderAttachments() {
 function saveTaskFromModal() {
   const title = document.getElementById('taskTitle').value.trim();
   if (!title) return alert('Введите название');
-
   const data = {
-    title,
-    icon: selectedTaskIcon,
-    parentId: document.getElementById('taskParentSelect').value || null,
+    title, icon: selectedTaskIcon, parentId: document.getElementById('taskParentSelect').value || null,
     untimed: document.getElementById('taskUntimedCheck').checked,
-    start: document.getElementById('taskStart').value,
-    end: document.getElementById('taskEnd').value,
-    color: selectedTaskColor,
-    date: document.getElementById('taskDate').value || currentDateStr,
+    start: document.getElementById('taskStart').value, end: document.getElementById('taskEnd').value,
+    color: selectedTaskColor, date: document.getElementById('taskDate').value || currentDateStr,
     folderId: document.getElementById('taskFolderSelect').value || null,
     tags: document.getElementById('taskTags').value.split(/\s+/).filter(Boolean),
-    pinned: document.getElementById('taskPinned').checked,
-    notify: document.getElementById('taskNotify').checked,
-    notes: document.getElementById('taskNotes').value,
-    checklist: tempChecklist,
-    attachments: tempAttachments
+    pinned: document.getElementById('taskPinned').checked, notify: document.getElementById('taskNotify').checked,
+    notes: document.getElementById('taskNotes').value, checklist: tempChecklist, attachments: tempAttachments
   };
-
   const repType = document.getElementById('repeatType').value;
   if (repType !== 'none' && !editingTaskId) {
     const weekdays = Array.from(document.querySelectorAll('#repeatWeekdaysPills .w-pill.active')).map(el => Number(el.dataset.d));
@@ -2166,91 +1668,52 @@ function saveTaskFromModal() {
     });
   } else if (editingTaskId) {
     const virt = getTasksForDate(currentDateStr).find(t => t.id === editingTaskId);
-    if (virt && virt.isVirtual) {
-      const real = materializeTask(virt);
-      Object.assign(real, data);
-    } else {
-      const idx = state.tasks.findIndex(t => t.id === editingTaskId);
-      if (idx !== -1) Object.assign(state.tasks[idx], data);
-    }
-  } else {
-    state.tasks.push(Object.assign({ id: 't_' + Date.now(), done: false }, data));
-  }
+    if (virt && virt.isVirtual) { const real = materializeTask(virt); Object.assign(real, data); }
+    else { const idx = state.tasks.findIndex(t => t.id === editingTaskId); if (idx !== -1) Object.assign(state.tasks[idx], data); }
+  } else state.tasks.push(Object.assign({ id: 't_' + Date.now(), done: false }, data));
 
-  saveAppState();
-  closeModal('taskModal');
-  renderAll();
+  saveAppState(); closeModal('taskModal'); renderAll();
 }
 
 function deleteCurrentTask() {
   if (!editingTaskId) return;
   const virt = getTasksForDate(currentDateStr).find(t => t.id === editingTaskId);
-  if (virt && virt.isVirtual) {
-    state.exceptions[currentDateStr] = state.exceptions[currentDateStr] || [];
-    state.exceptions[currentDateStr].push(virt.id);
-  } else {
-    state.tasks = state.tasks.filter(t => t.id !== editingTaskId);
-  }
-  saveAppState();
-  closeModal('taskModal');
-  renderAll();
+  if (virt && virt.isVirtual) { state.exceptions[currentDateStr] = state.exceptions[currentDateStr] || []; state.exceptions[currentDateStr].push(virt.id); }
+  else state.tasks = state.tasks.filter(t => t.id !== editingTaskId);
+  saveAppState(); closeModal('taskModal'); renderAll();
 }
 
 function toggleTaskDone(taskId) {
   if (isDateLocked(currentDateStr)) return alert('Разблокируйте день сверху.');
-  const task = getTasksForDate(currentDateStr).find(t => t.id === taskId);
-  if (!task) return;
-  const real = materializeTask(task);
-  real.done = !real.done;
-  saveAppState();
-  renderAll();
+  const task = getTasksForDate(currentDateStr).find(t => t.id === taskId); if (!task) return;
+  const real = materializeTask(task); real.done = !real.done; saveAppState(); renderAll();
 }
 
 function createFolder() {
-  const name = prompt('Название папки:');
-  if (!name || !name.trim()) return;
-  state.folders.push({ id: 'f_' + Date.now(), name: name.trim() });
-  saveAppState();
-  renderFolders();
+  const name = prompt('Название папки:'); if (!name || !name.trim()) return;
+  state.folders.push({ id: 'f_' + Date.now(), name: name.trim() }); saveAppState(); renderFolders();
 }
-
 function renderFolders() {
   document.getElementById('foldersContainer').innerHTML = state.folders.map(f => {
     const items = state.tasks.filter(t => t.folderId === f.id);
-    return `
-      <div style="margin-bottom:12px; padding:10px; background:var(--bg-soft); border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <b>${f.name}</b>
-          <button class="btn-secondary" style="padding:3px 8px;" onclick="openTaskModal(null, true, '${f.id}')">+ Дело</button>
-        </div>
-        ${items.map(t => `<div class="untimed-item" style="background:${t.color || '#FFFDF9'}" onclick="openTaskModal('${t.id}')">${t.title}</div>`).join('') || '<span style="font-size:0.78rem;color:var(--text-muted);">Пусто</span>'}
+    return `<div style="margin-bottom:12px; padding:10px; background:var(--bg-soft); border-radius:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <b>${f.name}</b><button class="btn-secondary" style="padding:3px 8px;" onclick="openTaskModal(null, true, '${f.id}')">+ Дело</button>
       </div>
-    `;
+      ${items.map(t => `<div class="untimed-item" style="background:${t.color || '#FFFDF9'}" onclick="openTaskModal('${t.id}')">${t.title}</div>`).join('') || '<span style="font-size:0.78rem;color:var(--text-muted);">Пусто</span>'}
+    </div>`;
   }).join('');
 }
 
-function openPresetModal() {
-  buildPalette('presetPalette', selectedPresetColor, c => { selectedPresetColor = c; });
-  document.getElementById('presetModal').classList.add('open');
-}
-
+function openPresetModal() { buildPalette('presetPalette', selectedPresetColor, c => { selectedPresetColor = c; }); document.getElementById('presetModal').classList.add('open'); }
 function savePreset() {
-  const title = document.getElementById('presetTitle').value.trim();
-  if (!title) return;
+  const title = document.getElementById('presetTitle').value.trim(); if (!title) return;
   state.presets.push({ id: 'p_' + Date.now(), title, duration: Number(document.getElementById('presetDuration').value) || 60, color: selectedPresetColor });
-  saveAppState();
-  closeModal('presetModal');
-  renderTemplates();
+  saveAppState(); closeModal('presetModal'); renderTemplates();
 }
 
 let tempCycleItems = [];
-function openCycleModal() {
-  tempCycleItems = [];
-  document.getElementById('cycleAnchorDate').value = currentDateStr;
-  renderCycleEditor();
-  document.getElementById('cycleModal').classList.add('open');
-}
-
+function openCycleModal() { tempCycleItems = []; document.getElementById('cycleAnchorDate').value = currentDateStr; renderCycleEditor(); document.getElementById('cycleModal').classList.add('open'); }
 function renderCycleEditor() {
   const wCount = Number(document.getElementById('cycleWeeksCount').value);
   const dows = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], dowNums = [1, 2, 3, 4, 5, 6, 0];
@@ -2268,74 +1731,31 @@ function renderCycleEditor() {
   }
   document.getElementById('cycleItemsEditor').innerHTML = html;
 }
-
 function addCycleItem(w) {
-  const title = document.getElementById(`cyTitle_${w}`).value.trim();
-  if (!title) return;
-  tempCycleItems.push({
-    id: 'ci_' + Date.now() + Math.random().toString(36).slice(2, 5), week: w,
-    dow: Number(document.getElementById(`cyDow_${w}`).value), title,
-    start: document.getElementById(`cyStart_${w}`).value, end: document.getElementById(`cyEnd_${w}`).value,
-    color: VINTAGE_PALETTE[(w * 3) % VINTAGE_PALETTE.length]
-  });
+  const title = document.getElementById(`cyTitle_${w}`).value.trim(); if (!title) return;
+  tempCycleItems.push({ id: 'ci_' + Date.now() + Math.random().toString(36).slice(2, 5), week: w, dow: Number(document.getElementById(`cyDow_${w}`).value), title, start: document.getElementById(`cyStart_${w}`).value, end: document.getElementById(`cyEnd_${w}`).value, color: VINTAGE_PALETTE[(w * 3) % VINTAGE_PALETTE.length] });
   renderCycleEditor();
 }
-
 function saveCycleSchedule() {
-  state.cycles.push({
-    id: 'cyc_' + Date.now(), name: document.getElementById('cycleName').value.trim() || 'Расписание',
-    weeksCount: Number(document.getElementById('cycleWeeksCount').value),
-    anchorDate: document.getElementById('cycleAnchorDate').value, items: tempCycleItems
-  });
-  saveAppState();
-  closeModal('cycleModal');
-  renderAll();
+  state.cycles.push({ id: 'cyc_' + Date.now(), name: document.getElementById('cycleName').value.trim() || 'Расписание', weeksCount: Number(document.getElementById('cycleWeeksCount').value), anchorDate: document.getElementById('cycleAnchorDate').value, items: tempCycleItems });
+  saveAppState(); closeModal('cycleModal'); renderAll();
 }
-
 function renderTemplates() {
-  document.getElementById('cyclesList').innerHTML = state.cycles.map((c, i) => `
-    <div class="untimed-item" style="background:var(--bg-soft);color:var(--text-main);">
-      <span style="flex:1;"><b>${c.name}</b> (${c.weeksCount} нед.)</span>
-      <button class="btn-secondary" onclick="state.cycles.splice(${i},1);saveAppState();renderAll()">✕</button>
-    </div>
-  `).join('') || '<div style="font-size:0.8rem;color:var(--text-muted);">Пусто</div>';
-
-  document.getElementById('presetsList').innerHTML = state.presets.map((p, i) => `
-    <div class="untimed-item" style="background:${p.color};">
-      <span style="flex:1;"><b>${p.title}</b> (${p.duration} мин)</span>
-      <button class="btn-secondary" onclick="state.presets.splice(${i},1);saveAppState();renderTemplates()">✕</button>
-    </div>
-  `).join('');
+  document.getElementById('cyclesList').innerHTML = state.cycles.map((c, i) => `<div class="untimed-item" style="background:var(--bg-soft);color:var(--text-main);"><span style="flex:1;"><b>${c.name}</b> (${c.weeksCount} нед.)</span><button class="btn-secondary" onclick="state.cycles.splice(${i},1);saveAppState();renderAll()">✕</button></div>`).join('') || '<div style="font-size:0.8rem;color:var(--text-muted);">Пусто</div>';
+  document.getElementById('presetsList').innerHTML = state.presets.map((p, i) => `<div class="untimed-item" style="background:${p.color};"><span style="flex:1;"><b>${p.title}</b> (${p.duration} мин)</span><button class="btn-secondary" onclick="state.presets.splice(${i},1);saveAppState();renderTemplates()">✕</button></div>`).join('');
 }
 
 function renderTagsTab() {
   const allTags = new Set(['#праздник']);
   state.tasks.forEach(t => (t.tags || []).forEach(tag => allTags.add(tag)));
   Object.values(state.dayMeta).forEach(m => { if (m.tag) allTags.add('#' + m.tag.replace(/^#/, '')); });
-
-  document.getElementById('tagsFilterBar').innerHTML = Array.from(allTags).map(tag =>
-    `<button class="chip-btn" style="${activeTagFilter === tag ? 'background:var(--accent);color:#fff;' : ''}" onclick="activeTagFilter='${activeTagFilter === tag ? '' : tag}';renderTagsTab()">${tag}</button>`
-  ).join('');
-
+  document.getElementById('tagsFilterBar').innerHTML = Array.from(allTags).map(tag => `<button class="chip-btn" style="${activeTagFilter === tag ? 'background:var(--accent);color:#fff;' : ''}" onclick="activeTagFilter='${activeTagFilter === tag ? '' : tag}';renderTagsTab()">${tag}</button>`).join('');
   let daysHtml = '<div class="section-title"><span>События года и праздники</span></div>';
-  Object.entries(RU_HOLIDAYS).forEach(([mmdd, name]) => {
-    if (!activeTagFilter || activeTagFilter === '#праздник') {
-      daysHtml += `<div style="font-size:0.82rem;padding:4px 0;"><b>${mmdd}</b> — ${name} (#праздник)</div>`;
-    }
-  });
-  Object.entries(state.dayMeta).forEach(([dStr, m]) => {
-    if (m.tag && (!activeTagFilter || activeTagFilter === '#' + m.tag.replace(/^#/, ''))) {
-      daysHtml += `<div style="font-size:0.82rem;padding:4px 0;"><b>${dStr}</b> — ${m.tag}</div>`;
-    }
-  });
+  Object.entries(RU_HOLIDAYS).forEach(([mmdd, name]) => { if (!activeTagFilter || activeTagFilter === '#праздник') daysHtml += `<div style="font-size:0.82rem;padding:4px 0;"><b>${mmdd}</b> — ${name} (#праздник)</div>`; });
+  Object.entries(state.dayMeta).forEach(([dStr, m]) => { if (m.tag && (!activeTagFilter || activeTagFilter === '#' + m.tag.replace(/^#/, ''))) daysHtml += `<div style="font-size:0.82rem;padding:4px 0;"><b>${dStr}</b> — ${m.tag}</div>`; });
   document.getElementById('taggedDaysList').innerHTML = daysHtml;
-
-  const matchedTasks = activeTagFilter
-    ? state.tasks.filter(t => (t.tags || []).includes(activeTagFilter))
-    : state.tasks.filter(t => t.tags && t.tags.length);
-  document.getElementById('taggedTasksList').innerHTML = matchedTasks.map(t =>
-    `<div class="untimed-item" style="background:${t.color || '#FFFDF9'}" onclick="openTaskModal('${t.id}')">${t.date || ''}: ${t.title}</div>`
-  ).join('');
+  const matchedTasks = activeTagFilter ? state.tasks.filter(t => (t.tags || []).includes(activeTagFilter)) : state.tasks.filter(t => t.tags && t.tags.length);
+  document.getElementById('taggedTasksList').innerHTML = matchedTasks.map(t => `<div class="untimed-item" style="background:${t.color || '#FFFDF9'}" onclick="openTaskModal('${t.id}')">${t.date || ''}: ${t.title}</div>`).join('');
 }
 
 function switchCalView(v) {
@@ -2346,33 +1766,22 @@ function switchCalView(v) {
   document.getElementById('view-month').classList.toggle('hidden', v !== 'month');
   renderAll();
 }
-
 function switchMainTab(tab, btn) {
   ['calendar', 'folders', 'templates', 'tags'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab));
   document.getElementById('calendarViewSwitcher').classList.toggle('hidden', tab !== 'calendar');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  btn.classList.add('active');
-  renderAll();
+  btn.classList.add('active'); renderAll();
 }
-
 function shiftDate(step) {
   const d = parseISODate(currentDateStr);
   if (currentCalView === 'day') d.setDate(d.getDate() + step);
   if (currentCalView === 'week') d.setDate(d.getDate() + step * 7);
   if (currentCalView === 'month') d.setMonth(d.getMonth() + step);
-  currentDateStr = toISODate(d);
-  renderAll();
+  currentDateStr = toISODate(d); renderAll();
 }
-
 function goToday() { currentDateStr = toISODate(new Date()); renderAll(); }
 function toggleUnlockPast() { unlockedPastDates[currentDateStr] = !unlockedPastDates[currentDateStr]; renderAll(); }
-
-function saveDayFocus() {
-  state.dayMeta[currentDateStr] = state.dayMeta[currentDateStr] || {};
-  state.dayMeta[currentDateStr].focus = document.getElementById('dayFocusInput').value;
-  saveAppState();
-}
-
+function saveDayFocus() { state.dayMeta[currentDateStr] = state.dayMeta[currentDateStr] || {}; state.dayMeta[currentDateStr].focus = document.getElementById('dayFocusInput').value; saveAppState(); }
 function openDayTagModal() {
   const m = state.dayMeta[currentDateStr] || {};
   document.getElementById('dayTagInput').value = m.tag || '';
@@ -2381,36 +1790,16 @@ function openDayTagModal() {
   buildPalette('dayTagPalette', selectedDayColor, c => { selectedDayColor = c; });
   document.getElementById('dayTagModal').classList.add('open');
 }
-
 function saveDayTag() {
   state.dayMeta[currentDateStr] = state.dayMeta[currentDateStr] || {};
   state.dayMeta[currentDateStr].tag = document.getElementById('dayTagInput').value.trim();
   state.dayMeta[currentDateStr].isHoliday = document.getElementById('dayIsHolidayCheck').checked;
   state.dayMeta[currentDateStr].color = selectedDayColor;
-  saveAppState();
-  closeModal('dayTagModal');
-  renderAll();
+  saveAppState(); closeModal('dayTagModal'); renderAll();
 }
-
-function clearDayTag() {
-  delete state.dayMeta[currentDateStr];
-  saveAppState();
-  closeModal('dayTagModal');
-  renderAll();
-}
-
-function changeZoom(delta) {
-  state.settings.hourHeight = Math.max(40, Math.min(120, Number(state.settings.hourHeight) + delta));
-  saveAppState();
-  renderDayView();
-}
-
-function toggleTheme() {
-  state.settings.darkTheme = !state.settings.darkTheme;
-  applyThemeAndFont();
-  saveAppState();
-}
-
+function clearDayTag() { delete state.dayMeta[currentDateStr]; saveAppState(); closeModal('dayTagModal'); renderAll(); }
+function changeZoom(delta) { state.settings.hourHeight = Math.max(40, Math.min(120, Number(state.settings.hourHeight) + delta)); saveAppState(); renderDayView(); }
+function toggleTheme() { state.settings.darkTheme = !state.settings.darkTheme; applyThemeAndFont(); saveAppState(); }
 function applyThemeAndFont() {
   document.body.classList.toggle('dark-theme', !!state.settings.darkTheme);
   document.getElementById('themeBtn').innerHTML = state.settings.darkTheme
@@ -2418,7 +1807,6 @@ function applyThemeAndFont() {
     : '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
   document.documentElement.style.setProperty('--font-scale', state.settings.fontScale || 1);
 }
-
 function openSettings() {
   document.getElementById('fontScaleRange').value = state.settings.fontScale || 1;
   document.getElementById('fontScaleVal').textContent = Math.round((state.settings.fontScale || 1) * 100) + '%';
@@ -2427,40 +1815,33 @@ function openSettings() {
   document.getElementById('setQuickDurations').value = state.settings.quickDurations.join(', ');
   document.getElementById('settingsModal').classList.add('open');
 }
-
-function updateFontScale(val) {
-  state.settings.fontScale = Number(val);
-  document.getElementById('fontScaleVal').textContent = Math.round(val * 100) + '%';
-  applyThemeAndFont();
-}
-
+function updateFontScale(val) { state.settings.fontScale = Number(val); document.getElementById('fontScaleVal').textContent = Math.round(val * 100) + '%'; applyThemeAndFont(); }
 function saveSettings() {
   state.settings.startHour = Number(document.getElementById('setStartHour').value) || 8;
   state.settings.endHour = Number(document.getElementById('setEndHour').value) || 23;
   const q = document.getElementById('setQuickDurations').value.split(',').map(s => Number(s.trim())).filter(n => n > 0);
   if (q.length) state.settings.quickDurations = q;
-  saveAppState();
-  closeModal('settingsModal');
-  renderAll();
+  saveAppState(); closeModal('settingsModal'); renderAll();
 }
-
-function exportJSON() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `MyPlanner_${toISODate(new Date())}.json`;
-  a.click();
-}
-
 function exportJSON() {
   const json = JSON.stringify(state, null, 2);
-  if (window.AndroidBridge && AndroidBridge.exportBackup) {
-    AndroidBridge.exportBackup(json);
-    return;
-  }
+  if (window.AndroidBridge && AndroidBridge.exportBackup) { AndroidBridge.exportBackup(json); return; }
   const blob = new Blob([json], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `MyPlanner_${toISODate(new Date())}.json`;
-  a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `MyPlanner_${toISODate(new Date())}.json`; a.click();
 }
+function importJSON(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try { state = JSON.parse(ev.target.result); saveAppState(); renderAll(); alert('Данные восстановлены.'); }
+    catch (_) { alert('Ошибка чтения файла.'); }
+  };
+  reader.readAsText(file);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+loadAppState();
+renderAll();
+</script>
+</body>
+</html>
