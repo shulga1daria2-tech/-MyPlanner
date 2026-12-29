@@ -18,7 +18,15 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Generate Signing Key
+      - name: Restore or Generate Signing Key
+        id: cache-keystore
+        uses: actions/cache@v4
+        with:
+          path: release.jks
+          key: myplanner-persistent-keystore-v1
+
+      - name: Create Keystore if missing
+        if: steps.cache-keystore.outputs.cache-hit != 'true'
         run: |
           keytool -genkeypair -v -keystore release.jks -alias myplanner -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=MyPlanner, OU=Personal, O=MyPlanner, L=Samara, S=Samara, C=RU"
 
