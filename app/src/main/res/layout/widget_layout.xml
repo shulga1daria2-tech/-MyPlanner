@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://android.com"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -10,11 +10,29 @@
         android:id="@+id/widget_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="📅 Задачи на сегодня"
+        android:text="Декабрь 2026"
         android:textColor="#4A3525"
         android:textStyle="bold"
-        android:textSize="15sp"
+        android:textSize="16sp"
         android:paddingBottom="6dp" />
+
+    <!-- Полоса недели Пн - Вс -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="#F2ECE1"
+        android:padding="6dp"
+        android:layout_marginBottom="8px">
+
+        <TextView android:id="@+id/wd_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Пн" android:textColor="#3A2A1E" android:textSize="12sp" />
+        <TextView android:id="@+id/wd_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Вт" android:textColor="#3A2A1E" android:textSize="12sp" />
+        <TextView android:id="@+id/wd_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Ср" android:textColor="#3A2A1E" android:textSize="12sp" />
+        <TextView android:id="@+id/wd_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Чт" android:textColor="#3A2A1E" android:textSize="12sp" />
+        <TextView android:id="@+id/wd_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Пт" android:textColor="#3A2A1E" android:textSize="12sp" />
+        <TextView android:id="@+id/wd_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Сб" android:textColor="#B86B43" android:textSize="12sp" />
+        <TextView android:id="@+id/wd_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Вс" android:textColor="#B86B43" android:textSize="12sp" />
+    </LinearLayout>
 
     <ListView
         android:id="@+id/widget_list"
@@ -28,8 +46,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center"
-        android:text="На сегодня задач нет ✨"
+        android:text="На сегодня дел нет"
         android:textColor="#857567"
-        android:textSize="13sp"
+        android:textSize="15sp"
         android:visibility="gone" />
 </LinearLayout>
