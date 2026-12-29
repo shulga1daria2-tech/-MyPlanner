@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MyPlanner</title>
+<style>
+  :root {
+    --font-scale: 1;
+    --bg-main: #FAF7F2;
+    --bg-card: #FFFDF9;
+    --bg-soft: #F2ECE1;
+    --bg-header: #4A3525;
+    --text-header: #FAF7F2;
+    --text-main: #3A2A1E;
+    --text-muted: #857567;
+    --border-color: #E3D9C6;
+    --accent: #B86B43;
+    --accent-soft: rgba(184, 107, 67, 0.14);
+    --sage: #7D8E74;
+    --ochre: #C99A5B;
+    --shadow: 0 4px 14px rgba(74, 53, 37, 0.06);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --hour-height: 64px;
+  }
+
+  body.dark-theme {
+    --bg-main: #1E1B18;
+    --bg-card: #282420;
+    --bg-soft: #332E29;
+    --bg-header: #3D2E22;
+    --text-header: #F5EFE6;
+    --text-main: #EFE8DD;
+    --text-muted: #A39688;
+    --border-color: #423B34;
+    --accent: #D4845A;
+    --accent-soft: rgba(212, 132, 90, 0.18);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  html { font-size: calc(15px * var(--font-scale)); }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.2s, color 0.2s;
+    padding-bottom: 86px;
+    overscroll-behavior-y: contain;
+  }
+
+  .top-bar {
+    background: var(--bg-header);
+    color: var(--text-header);
+    padding: 14px 16px 12px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: var(--shadow);
+  }
+
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .app-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: none;
+    color: inherit;
+    padding: 7px 11px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .icon-btn:active { transform: scale(0.96); }
+
+  .view-switcher {
+    display: flex;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 3px;
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+
+  .view-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: rgba(250, 247, 242, 0.75);
+    padding: 6px 0;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .view-tab.active {
+    background: var(--bg-card);
+    color: var(--text-main);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  .date-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 6px;
+  }
+
+  .date-nav-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .date-center {
+    text-align: center;
+    flex: 1;
+    padding: 0 8px;
+  }
+
+  .current-date-label {
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .day-badge {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .focus-card {
+    margin: 8px 16px 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .focus-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-ring-wrap {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+  }
+
+  .progress-ring-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .focus-input-wrap { flex: 1; }
+
+  .focus-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .focus-input {
+    width: 100%;
+    border: none;
+    background: var(--bg-soft);
+    color: var(--text-main);
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    outline: none;
+  }
+
+  .day-toolbar {
+    display: flex;
+    gap: 6px;
+    padding: 4px 16px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .day-toolbar::-webkit-scrollbar { display: none; }
+
+  .chip-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .chip-btn.warn {
+    background: #FDF2EC;
+    border-color: #E8B89E;
+    color: #9A461F;
+  }
+  body.dark-theme .chip-btn.warn {
+    background: #3B2820;
+    border-color: #6E4330;
+    color: #F2B596;
+  }
+
+  .timeline-container {
+    margin: 0 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .timeline-grid { position: relative; width: 100%; }
+
+  .hour-row {
+    height: var(--hour-height);
+    border-bottom: 1px dashed var(--border-color);
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .hour-label {
+    width: 48px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    padding: 4px 6px 0 8px;
+    font-weight: 600;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .hour-slot { flex: 1; height: 100%; cursor: pointer; }
+
+  .now-line {
+    position: absolute;
+    left: 46px;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+    z-index: 15;
+    pointer-events: none;
+  }
+  .now-line::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .task-block {
+    position: absolute;
+    left: 50px;
+    right: 8px;
+    border-radius: var(--radius-md);
+    padding: 5px 8px;
+    box-sizing: border-box;
+    border: 1px solid rgba(58, 42, 30, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+    z-index: 5;
+  }
+
+  .task-block.is-child {
+    left: 64px;
+    right: 14px;
+    z-index: 8;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  .task-block.conflict {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 6px,
+      rgba(180, 40, 30, 0.18) 6px,
+      rgba(180, 40, 30, 0.18) 12px
+    ) !important;
+    border: 1.5px dashed #C0392B !important;
+    z-index: 12;
+  }
+
+  .task-block.dragging {
+    opacity: 0.9;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    z-index: 30;
+  }
+
+  .task-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 20px;
+  }
+
+  .task-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid rgba(58, 42, 30, 0.5);
+    background: rgba(255, 255, 255, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: #2B1E14;
+    font-weight: 800;
+  }
+
+  .task-title-text {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #2B1E14;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+
+  .task-done .task-title-text {
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+
+  .task-time-badge {
+    font-size: 0.68rem;
+    color: rgba(43, 30, 20, 0.82);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .drag-handle {
+    padding: 2px 5px;
+    color: rgba(43, 30, 20, 0.6);
+    font-size: 0.95rem;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .sub-checklist-inline {
+    margin-top: 4px;
+    padding-left: 4px;
+    font-size: 0.74rem;
+    color: #2B1E14;
+  }
+
+  .untimed-section {
+    margin: 14px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .section-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .untimed-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--radius-md);
+    margin-bottom: 6px;
+    border: 1px solid rgba(58, 42, 30, 0.14);
+    color: #2B1E14;
+  }
+  /* Режим Неделя */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    padding: 0 12px;
+  }
+
+  .week-col {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    min-height: 360px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .week-col.today { border: 2px solid var(--accent); }
+
+  .week-col-head {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .mini-block {
+    border-radius: 6px;
+    padding: 3px 4px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: #2B1E14;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  /* Режим Месяц */
+  .month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    padding: 0 12px;
+  }
+
+  .month-cell {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    min-height: 78px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+  }
+
+  .month-cell.today { border: 2px solid var(--accent); }
+  .month-cell.other-month { opacity: 0.45; }
+
+  .month-day-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Нижняя панель вкладок */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 4px 10px;
+    z-index: 45;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+  }
+
+  .nav-item {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    flex: 1;
+  }
+
+  .nav-item.active { color: var(--accent); }
+  .nav-icon { font-size: 1.2rem; }
+
+  .fab-add {
+    position: fixed;
+    right: 18px;
+    bottom: 74px;
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    background: var(--accent);
+    color: #FFFDF9;
+    border: none;
+    font-size: 1.7rem;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(184, 107, 67, 0.4);
+    cursor: pointer;
+    z-index: 42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Модальные окна и карточки разделов */
+  .card-box {
+    margin: 12px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 18, 12, 0.55);
+    z-index: 60;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-sheet {
+    background: var(--bg-card);
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    padding: 18px 16px 28px;
+    box-shadow: 0 -8px 30px rgba(0,0,0,0.25);
+  }
+
+  .modal-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .form-group { margin-bottom: 12px; }
+  .form-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-soft);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+  }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .color-dot {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .color-dot.selected {
+    border-color: var(--text-main);
+    transform: scale(1.08);
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    background: var(--accent);
+    color: #FFFDF9;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .btn-secondary {
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-soft);
+    color: var(--text-main);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .weekday-pills { display: flex; gap: 4px; }
+  .w-pill {
+    flex: 1;
+    padding: 7px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-soft);
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+  .w-pill.active {
+    background: var(--accent);
+    color: #FFFDF9;
+    border-color: var(--accent);
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-row">
+    <div class="app-title">📖 MyPlanner</div>
+    <div style="display:flex; gap:6px;">
+      <button class="icon-btn" onclick="goToday()">Сегодня</button>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <button class="icon-btn" onclick="openSettings()">⚙️</button>
+    </div>
+  </div>
+  <div class="view-switcher" id="calendarViewSwitcher">
+    <button class="view-tab active" data-view="day" onclick="switchCalView('day')">День</button>
+    <button class="view-tab" data-view="week" onclick="switchCalView('week')">Неделя</button>
+    <button class="view-tab" data-view="month" onclick="switchCalView('month')">Месяц</button>
+  </div>
+</div>
+
+<div id="tab-calendar">
+  <div class="date-nav">
+    <button class="date-nav-btn" onclick="shiftDate(-1)">‹</button>
+    <div class="date-center">
+      <div class="current-date-label" id="currentDateLabel"></div>
+    </div>
+    <button class="date-nav-btn" onclick="shiftDate(1)">›</button>
+  </div>
+
+  <div class="focus-card" id="focusCard">
+    <div class="focus-top">
+      <div class="progress-ring-wrap">
+        <svg width="50" height="50" viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="20" fill="none" stroke="var(--border-color)" stroke-width="5" />
+          <circle id="progressCircle" cx="25" cy="25" r="20" fill="none" stroke="var(--sage)" stroke-width="5"
+                  stroke-dasharray="125.6" stroke-dashoffset="125.6" stroke-linecap="round"
+                  transform="rotate(-90 25 25)" />
+        </svg>
+        <div class="progress-ring-text" id="progressText">0%</div>
+      </div>
+      <div class="focus-input-wrap">
+        <div class="focus-label">
+          <span>✨ Фокус дня</span>
+          <span id="doneCounterText">0 / 0 дел</span>
+        </div>
+        <input type="text" class="focus-input" id="dayFocusInput" placeholder="Главная цель на сегодня..." onchange="saveDayFocus()">
+      </div>
+    </div>
+  </div>
+
+  <div class="day-toolbar" id="dayToolbar">
+    <button class="chip-btn hidden warn" id="unlockPastBtn" onclick="toggleUnlockPast()">🔒 Прошлый день (разблокировать)</button>
+    <button class="chip-btn" onclick="shiftDayTasks(15)">⏬ +15 мин</button>
+    <button class="chip-btn" onclick="shiftDayTasks(30)">⏬ +30 мин</button>
+    <button class="chip-btn" onclick="shiftDayTasks(60)">⏬ +1 ч</button>
+    <button class="chip-btn" onclick="carryOverUnfinished()">➡️ Перенести невыполненное</button>
+    <button class="chip-btn" onclick="openDayTagModal()">🏷️ Метка дня</button>
+    <button class="chip-btn" onclick="changeZoom(12)">🔍+</button>
+    <button class="chip-btn" onclick="changeZoom(-12)">🔍−</button>
+  </div>
+
+  <div id="view-day">
+    <div class="timeline-container">
+      <div class="timeline-grid" id="timelineGrid"></div>
+    </div>
+    <div class="untimed-section">
+      <div class="section-title">
+        <span>📝 Задачи на день без времени</span>
+        <button class="btn-secondary" style="padding:4px 8px;" onclick="openTaskModal(null, true)">+ Добавить</button>
+      </div>
+      <div id="untimedList"></div>
+    </div>
+  </div>
+
+  <div id="view-week" class="hidden">
+    <div class="week-grid" id="weekGrid"></div>
+  </div>
+
+  <div id="view-month" class="hidden">
+    <div class="month-grid" id="monthGrid"></div>
+  </div>
+</div>
+
+<div id="tab-folders" class="hidden">
+  <div class="card-box">
+    <div class="section-title">
+      <span>📁 Папки (дела без срока)</span>
+      <button class="btn-secondary" onclick="createFolder()">+ Папка</button>
+    </div>
+    <div id="foldersContainer"></div>
+  </div>
+</div>
+
+<div id="tab-templates" class="hidden">
+  <div class="card-box">
+    <div class="section-title">
+      <span>🔄 Цикличные расписания (1–4 недели)</span>
+      <button class="btn-secondary" onclick="openCycleModal()">+ Расписание</button>
+    </div>
+    <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0;">
+      Меняют только будущие дни и не трогают ваши ручные правки и отмены.
+    </p>
+    <div id="cyclesList"></div>
+  </div>
+
+  <div class="card-box">
+    <div class="section-title">
+      <span>⚡ Быстрые шаблоны событий</span>
+      <button class="btn-secondary" onclick="openPresetModal()">+ Шаблон</button>
+    </div>
+    <div id="presetsList"></div>
+  </div>
+</div>
+
+<div id="tab-tags" class="hidden">
+  <div class="card-box">
+    <div class="section-title"><span>🏷️ Фильтр по тегам и годовые события</span></div>
+    <div id="tagsFilterBar" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
+    <div id="taggedDaysList"></div>
+    <div id="taggedTasksList" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<button class="fab-add" onclick="openTaskModal()">+</button>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchMainTab('calendar', this)"><span class="nav-icon">📅</span>Календарь</button>
+  <button class="nav-item" onclick="switchMainTab('folders', this)"><span class="nav-icon">📁</span>Папки</button>
+  <button class="nav-item" onclick="switchMainTab('templates', this)"><span class="nav-icon">🔄</span>Шаблоны</button>
+  <button class="nav-item" onclick="switchMainTab('tags', this)"><span class="nav-icon">🏷️</span>Теги</button>
+</nav>
+<!-- МОДАЛЬНОЕ ОКНО: ЗАДАЧА -->
+<div class="modal-backdrop" id="taskModal">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span id="taskModalHeading">Новая задача</span>
+      <button class="btn-secondary" onclick="closeModal('taskModal')">✕</button>
+    </div>
+
+    <div class="form-group" id="presetSelectorGroup">
+      <label class="form-label">⚡ Заполнить из быстрого шаблона</label>
+      <select class="form-select" id="taskPresetSelect" onchange="applyPresetToForm()">
+        <option value="">— Своя задача —</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Название задачи</label>
+      <input type="text" class="form-input" id="taskTitle" placeholder="Например: Учёба, Работа, Купить линзы">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Вложить внутрь родительского блока (фон)</label>
+      <select class="form-select" id="taskParentSelect" onchange="onParentChange()">
+        <option value="">— Самостоятельная задача —</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; font-weight:600;">
+        <input type="checkbox" id="taskUntimedCheck" onchange="toggleTimeFields()"> Задача без привязки ко времени
+      </label>
+    </div>
+
+    <div id="timeFieldsWrap">
+      <div class="row-2 form-group">
+        <div>
+          <label class="form-label">Начало</label>
+          <input type="time" class="form-input" id="taskStart" value="09:00">
+        </div>
+        <div>
+          <label class="form-label">Конец</label>
+          <input type="time" class="form-input" id="taskEnd" value="10:00">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Быстрая длительность</label>
+        <div id="quickDurationBtns" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Цвет блока (подзадачи автоматически берут светлые оттенки)</label>
+      <div class="palette-grid" id="taskPalette"></div>
+    </div>
+
+    <div class="row-2 form-group">
+      <div>
+        <label class="form-label">Дата</label>
+        <input type="date" class="form-input" id="taskDate">
+      </div>
+      <div>
+        <label class="form-label">Папка (если без даты)</label>
+        <select class="form-select" id="taskFolderSelect">
+          <option value="">— В календарь —</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Теги (через пробел, например: #учеба #важно)</label>
+      <input type="text" class="form-input" id="taskTags" placeholder="#работа #здоровье">
+    </div>
+
+    <div class="form-group" style="display:flex; gap:14px; flex-wrap:wrap;">
+      <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; font-weight:600;">
+        <input type="checkbox" id="taskPinned"> 📌 Закрепить (не сдвигать)
+      </label>
+      <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; font-weight:600;">
+        <input type="checkbox" id="taskNotify" checked> 🔔 Напомнить к началу
+      </label>
+    </div>
+
+    <!-- УМНЫЙ КОНСТРУКТОР ПОВТОРЕНИЙ -->
+    <div class="form-group" style="background:var(--bg-soft); padding:10px; border-radius:14px;">
+      <label class="form-label">🔁 Повторяемость (правило)</label>
+      <select class="form-select" id="repeatType" onchange="renderRepeatOptions()">
+        <option value="none">Без повтора (разовая)</option>
+        <option value="days">Каждые N дней</option>
+        <option value="weeks">По дням недели (раз в N недель)</option>
+        <option value="months">По числам месяца (раз в N мес.)</option>
+        <option value="yearly">Ежегодно (День рождения / дата)</option>
+      </select>
+
+      <div id="repeatDetails" class="hidden" style="margin-top:8px;">
+        <div id="repeatIntervalRow" class="form-group">
+          <label class="form-label" id="repeatIntervalLabel">Интервал</label>
+          <input type="number" min="1" max="365" value="1" class="form-input" id="repeatInterval">
+        </div>
+
+        <div id="repeatWeekdaysRow" class="form-group hidden">
+          <label class="form-label">Дни недели</label>
+          <div class="weekday-pills" id="repeatWeekdaysPills">
+            <div class="w-pill" data-d="1" onclick="this.classList.toggle('active')">Пн</div>
+            <div class="w-pill" data-d="2" onclick="this.classList.toggle('active')">Вт</div>
+            <div class="w-pill" data-d="3" onclick="this.classList.toggle('active')">Ср</div>
+            <div class="w-pill" data-d="4" onclick="this.classList.toggle('active')">Чт</div>
+            <div class="w-pill" data-d="5" onclick="this.classList.toggle('active')">Пт</div>
+            <div class="w-pill" data-d="6" onclick="this.classList.toggle('active')">Сб</div>
+            <div class="w-pill" data-d="0" onclick="this.classList.toggle('active')">Вс</div>
+          </div>
+        </div>
+
+        <div id="repeatMonthDaysRow" class="form-group hidden">
+          <label class="form-label">Числа месяца через запятую (например: 1, 2, 3, 4, 5)</label>
+          <input type="text" class="form-input" id="repeatMonthDays" placeholder="1, 2, 3, 4, 5">
+        </div>
+
+        <div id="repeatBirthYearRow" class="form-group hidden">
+          <label class="form-label">Год события (необязательно — для подсчёта лет)</label>
+          <input type="number" class="form-input" id="repeatStartYear" placeholder="Например: 1998">
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label class="form-label">Действует с</label>
+            <input type="date" class="form-input" id="repeatFrom">
+          </div>
+          <div>
+            <label class="form-label">Закончить (до даты)</label>
+            <input type="date" class="form-input" id="repeatUntil">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЧЕК-ЛИСТ БЕЗ ВРЕМЕНИ ВНУТРИ ЗАДАЧИ -->
+    <div class="form-group">
+      <label class="form-label">☑️ Внутренний чек-лист (список вещей / шагов)</label>
+      <div id="checklistEditor"></div>
+      <div style="display:flex; gap:6px; margin-top:6px;">
+        <input type="text" class="form-input" id="newCheckItemText" placeholder="Добавить пункт...">
+        <button class="btn-secondary" onclick="addCheckItemToEditor()">+</button>
+      </div>
+    </div>
+
+    <!-- ОПИСАНИЕ И ПРИКРЕПЛЕНИЕ ФОТО/ФАЙЛОВ -->
+    <div class="form-group">
+      <label class="form-label">📄 Заметка / описание</label>
+      <textarea class="form-textarea" id="taskNotes" rows="2" placeholder="Детали, адрес, ссылки..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">📎 Прикрепить фото или файл</label>
+      <input type="file" id="taskFileInput" accept="image/*,.pdf,.doc,.docx,.txt" onchange="handleFileAttach(event)">
+      <div id="attachedFilesList" style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px;"></div>
+    </div>
+
+    <!-- МУЛЬТИ-КОПИРОВАНИЕ -->
+    <div class="form-group" id="multiCopyGroup">
+      <label class="form-label">📋 Скопировать эту задачу на другие даты (через запятую ГГГГ-ММ-ДД или выберите)</label>
+      <div style="display:flex; gap:6px;">
+        <input type="date" class="form-input" id="multiCopyDatePicker">
+        <button class="btn-secondary" onclick="addMultiCopyDate()">Добавить дату</button>
+      </div>
+      <div id="multiCopyDatesList" style="display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;"></div>
+    </div>
+
+    <button class="btn-primary" onclick="saveTaskFromModal()">Сохранить задачу</button>
+    <button class="btn-secondary hidden" id="deleteTaskBtn" style="width:100%; margin-top:8px; color:#B03A2E;" onclick="deleteCurrentTask()">🗑️ Удалить задачу</button>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: НАСТРОЙКИ -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span>⚙️ Настройки планера</span>
+      <button class="btn-secondary" onclick="closeModal('settingsModal')">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">🔤 Размер шрифта (<span id="fontScaleVal">100%</span>)</label>
+      <input type="range" min="0.85" max="1.3" step="0.05" id="fontScaleRange" style="width:100%;" oninput="updateFontScale(this.value)">
+    </div>
+
+    <div class="row-2 form-group">
+      <div>
+        <label class="form-label">Начало шкалы дня (час)</label>
+        <input type="number" min="0" max="12" id="setStartHour" class="form-input">
+      </div>
+      <div>
+        <label class="form-label">Конец шкалы дня (час)</label>
+        <input type="number" min="18" max="24" id="setEndHour" class="form-input">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Кнопки быстрой длительности (в минутах, через запятую)</label>
+      <input type="text" id="setQuickDurations" class="form-input" placeholder="30, 60, 120">
+    </div>
+
+    <button class="btn-primary" onclick="saveSettings()">Применить настройки</button>
+
+    <hr style="border:none; border-top:1px solid var(--border-color); margin:16px 0;">
+    <div class="form-label">💾 Резервная копия (JSON)</div>
+    <div class="row-2">
+      <button class="btn-secondary" onclick="exportJSON()">📤 Экспорт .json</button>
+      <label class="btn-secondary" style="text-align:center;">
+        📥 Импорт .json
+        <input type="file" accept=".json" class="hidden" onchange="importJSON(event)">
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: МЕТКА ДНЯ -->
+<div class="modal-backdrop" id="dayTagModal">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span>🏷️ Метка и цвет дня</span>
+      <button class="btn-secondary" onclick="closeModal('dayTagModal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Название события дня (например: Отпуск, Турбаза, ДР)</label>
+      <input type="text" class="form-input" id="dayTagInput" placeholder="Отпуск">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Цвет дня</label>
+      <div class="palette-grid" id="dayTagPalette"></div>
+    </div>
+    <button class="btn-primary" onclick="saveDayTag()">Сохранить метку дня</button>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: БЫСТРЫЙ ШАБЛОН -->
+<div class="modal-backdrop" id="presetModal">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span>⚡ Новый быстрый шаблон</span>
+      <button class="btn-secondary" onclick="closeModal('presetModal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Название (например: Игра в ДнД)</label>
+      <input type="text" class="form-input" id="presetTitle">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Длительность в минутах (300 = 5 часов)</label>
+      <input type="number" class="form-input" id="presetDuration" value="120">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Цвет</label>
+      <div class="palette-grid" id="presetPalette"></div>
+    </div>
+    <button class="btn-primary" onclick="savePreset()">Сохранить шаблон</button>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: ЦИКЛИЧНОЕ РАСПИСАНИЕ (1–4 НЕДЕЛИ) -->
+<div class="modal-backdrop" id="cycleModal">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span>🔄 Цикличное расписание</span>
+      <button class="btn-secondary" onclick="closeModal('cycleModal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Название (например: Учёба по семестрам)</label>
+      <input type="text" class="form-input" id="cycleName" placeholder="Моё расписание">
+    </div>
+    <div class="row-2 form-group">
+      <div>
+        <label class="form-label">Длина цикла (недель)</label>
+        <select class="form-select" id="cycleWeeksCount" onchange="renderCycleEditor()">
+          <option value="1">1 неделя</option>
+          <option value="2">2 недели (числитель/знаменатель)</option>
+          <option value="3">3 недели</option>
+          <option value="4">4 недели (месяц)</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Точка отсчёта (понедельник 1-й недели)</label>
+        <input type="date" class="form-input" id="cycleAnchorDate">
+      </div>
+    </div>
+    <div id="cycleItemsEditor"></div>
+    <button class="btn-primary" onclick="saveCycleSchedule()">Сохранить и применить на будущее</button>
+  </div>
+</div>
+
+<script>
+const VINTAGE_PALETTE = [
+  '#E8C5B0', '#D9A79C', '#E6B89C', '#E8CFA6', '#DFD3A5', '#C7D3B6', '#AFC4B5',
+  '#B4C9C7', '#B5C7D9', '#C3BFD9', '#D6BFC9', '#DEC7B8', '#CFC6BC', '#D8B4A0'
+];
+
+const RU_HOLIDAYS = {
+  '01-01': 'Новый год', '01-02': 'Новогодние каникулы', '01-03': 'Новогодние каникулы',
+  '01-04': 'Новогодние каникулы', '01-05': 'Новогодние каникулы', '01-06': 'Новогодние каникулы',
+  '01-07': 'Рождество Христово', '01-08': 'Новогодние каникулы',
+  '02-23': 'День защитника Отечества', '03-08': 'Международный женский день',
+  '05-01': 'Праздник Весны и Труда', '05-09': 'День Победы',
+  '06-12': 'День России', '11-04': 'День народного единства'
+};
+
+let state = {
+  tasks: [],
+  rules: [],
+  cycles: [],
+  exceptions: {},
+  dayMeta: {},
+  folders: [{ id: 'f_default', name: 'Общие идеи' }],
+  presets: [{ id: 'p_dnd', title: 'Игра в ДнД', duration: 300, color: '#C3BFD9' }],
+  settings: {
+    startHour: 8,
+    endHour: 23,
+    quickDurations: [30, 60, 120],
+    fontScale: 1,
+    darkTheme: false,
+    hourHeight: 64
+  }
+};
+
+let currentDateStr = toISODate(new Date());
+let currentCalView = 'day';
+let unlockedPastDates = {};
+let editingTaskId = null;
+let tempChecklist = [];
+let tempAttachments = [];
+let tempMultiDates = [];
+let selectedTaskColor = VINTAGE_PALETTE[0];
+let selectedDayColor = VINTAGE_PALETTE[5];
+let selectedPresetColor = VINTAGE_PALETTE[9];
+let activeTagFilter = null;
+/* === УТИЛИТЫ ДАТ И ЦВЕТОВ === */
+function toISODate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function parseISODate(str) {
+  const [y, m, d] = str.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function timeToMin(t) {
+  if (!t) return 0;
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function minToTime(mins) {
+  const clamped = Math.max(0, Math.min(23 * 60 + 59, Math.round(mins)));
+  const h = String(Math.floor(clamped / 60)).padStart(2, '0');
+  const m = String(clamped % 60).padStart(2, '0');
+  return `${h}:${m}`;
+}
+
+function lightenHex(hex, factor) {
+  const num = parseInt(hex.replace('#', ''), 16);
+  let r = (num >> 16) & 255;
+  let g = (num >> 8) & 255;
+  let b = num & 255;
+  r = Math.round(r + (255 - r) * factor);
+  g = Math.round(g + (255 - g) * factor);
+  b = Math.round(b + (255 - b) * factor);
+  return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+}
+
+function isPastDate(dateStr) {
+  return dateStr < toISODate(new Date());
+}
+
+function isDateLocked(dateStr) {
+  return isPastDate(dateStr) && !unlockedPastDates[dateStr];
+}
+
+/* === ХРАНЕНИЕ ДАННЫХ И МОСТ С ANDROID === */
+function loadAppState() {
+  let raw = '';
+  if (window.AndroidBridge && AndroidBridge.loadData) {
+    raw = AndroidBridge.loadData();
+  }
+  if (!raw) raw = localStorage.getItem('myplanner_state_v1') || '';
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+      if (parsed.widgetToggled && Array.isArray(parsed.widgetToggled)) {
+        parsed.widgetToggled.forEach(item => {
+          const t = state.tasks.find(x => x.id === item.id);
+          if (t) t.done = item.done;
+        });
+      }
+    } catch (e) {}
+  }
+  applyThemeAndFont();
+}
+
+function saveAppState() {
+  const todayStr = toISODate(new Date());
+  const todayTasks = getTasksForDate(todayStr).sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
+  const payload = Object.assign({}, state, {
+    widgetToday: todayTasks.map(t => ({
+      id: t.id,
+      time: t.untimed ? 'Весь день' : (t.start || ''),
+      title: t.title,
+      done: !!t.done
+    })),
+    widgetToggled: []
+  });
+  const json = JSON.stringify(payload);
+  localStorage.setItem('myplanner_state_v1', json);
+  if (window.AndroidBridge && AndroidBridge.syncData) {
+    AndroidBridge.syncData(json);
+  }
+  scheduleTodayAlarms();
+}
+
+function scheduleTodayAlarms() {
+  if (!window.AndroidBridge || !AndroidBridge.scheduleAlarm) return;
+  const todayStr = toISODate(new Date());
+  const tasks = getTasksForDate(todayStr);
+  const now = Date.now();
+  tasks.forEach(t => {
+    if (t.notify && !t.done && !t.untimed && t.start) {
+      const [hh, mm] = t.start.split(':').map(Number);
+      const dt = new Date();
+      dt.setHours(hh, mm, 0, 0);
+      if (dt.getTime() > now) {
+        AndroidBridge.scheduleAlarm(t.id, t.title, t.start, dt.getTime());
+      } else {
+        AndroidBridge.cancelAlarm(t.id);
+      }
+    } else {
+      AndroidBridge.cancelAlarm(t.id);
+    }
+  });
+}
+
+/* === ПОЛУЧЕНИЕ ЗАДАЧ НА ДАТУ (С ЗАЩИТОЙ ПРОШЛОГО И СЛОЯМИ ШАБЛОНОВ) === */
+function getTasksForDate(dateStr) {
+  const direct = state.tasks.filter(t => t.date === dateStr && !t.folderId);
+  if (isPastDate(dateStr)) return direct;
+
+  const result = [...direct];
+  const ex = state.exceptions[dateStr] || [];
+  const dObj = parseISODate(dateStr);
+  const dow = dObj.getDay();
+
+  // 1. Повторяющиеся правила
+  state.rules.forEach(rule => {
+    const virtId = `rule_${rule.id}_${dateStr}`;
+    if (ex.includes(virtId)) return;
+    if (direct.some(t => t.sourceVirtId === virtId)) return;
+    if (rule.from && dateStr < rule.from) return;
+    if (rule.until && dateStr > rule.until) return;
+
+    let match = false;
+    const startObj = parseISODate(rule.from || dateStr);
+    const diffDays = Math.round((dObj - startObj) / 86400000);
+    if (diffDays < 0) return;
+
+    if (rule.type === 'days') {
+      match = (diffDays % (rule.interval || 1)) === 0;
+    } else if (rule.type === 'weeks') {
+      const weekNum = Math.floor(diffDays / 7);
+      if (weekNum % (rule.interval || 1) === 0 && (rule.weekdays || []).includes(dow)) match = true;
+    } else if (rule.type === 'months') {
+      const mDiff = (dObj.getFullYear() - startObj.getFullYear()) * 12 + (dObj.getMonth() - startObj.getMonth());
+      if (mDiff >= 0 && mDiff % (rule.interval || 1) === 0 && (rule.monthDays || []).includes(dObj.getDate())) match = true;
+    } else if (rule.type === 'yearly') {
+      if (dObj.getMonth() === startObj.getMonth() && dObj.getDate() === startObj.getDate()) match = true;
+    }
+
+    if (match) {
+      let title = rule.title;
+      if (rule.type === 'yearly' && rule.startYear) {
+        const age = dObj.getFullYear() - Number(rule.startYear);
+        if (age > 0) title += ` (${age} лет)`;
+      }
+      result.push(Object.assign({}, rule.template, {
+        id: virtId,
+        title,
+        date: dateStr,
+        isVirtual: true,
+        sourceVirtId: virtId
+      }));
+    }
+  });
+
+  // 2. Цикличные расписания (1-4 недели)
+  state.cycles.forEach(cyc => {
+    if (!cyc.anchorDate || dateStr < cyc.anchorDate) return;
+    const anchor = parseISODate(cyc.anchorDate);
+    const diffDays = Math.floor((dObj - anchor) / 86400000);
+    if (diffDays < 0) return;
+    const weekIdx = Math.floor(diffDays / 7) % cyc.weeksCount;
+    const items = (cyc.items || []).filter(it => it.week === weekIdx && it.dow === dow);
+    items.forEach(it => {
+      const virtId = `cyc_${cyc.id}_${it.id}_${dateStr}`;
+      if (ex.includes(virtId)) return;
+      if (direct.some(t => t.sourceVirtId === virtId)) return;
+      result.push({
+        id: virtId,
+        title: it.title,
+        start: it.start,
+        end: it.end,
+        color: it.color,
+        date: dateStr,
+        isVirtual: true,
+        sourceVirtId: virtId,
+        checklist: []
+      });
+    });
+  });
+
+  return result;
+}
+
+function materializeTask(task) {
+  if (!task.isVirtual) return task;
+  const copy = Object.assign({}, task, {
+    id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    isVirtual: false
+  });
+  state.tasks.push(copy);
+  return copy;
+}
+
+/* === ОТРИСОВКА ИНТЕРФЕЙСА === */
+function renderAll() {
+  renderHeaderAndProgress();
+  if (currentCalView === 'day') renderDayView();
+  if (currentCalView === 'week') renderWeekView();
+  if (currentCalView === 'month') renderMonthView();
+  renderFolders();
+  renderTemplates();
+  renderTagsTab();
+}
+
+function renderHeaderAndProgress() {
+  const d = parseISODate(currentDateStr);
+  const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const dows = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+  const mmdd = currentDateStr.slice(5);
+  const holiday = RU_HOLIDAYS[mmdd];
+  const meta = state.dayMeta[currentDateStr];
+
+  let badges = '';
+  if (holiday) badges += `<span class="day-badge" style="background:#D9A79C;color:#2B1E14;">🎉 ${holiday}</span>`;
+  if (meta && meta.tag) badges += `<span class="day-badge" style="background:${meta.color || '#C7D3B6'};color:#2B1E14;">🏷️ ${meta.tag}</span>`;
+
+  document.getElementById('currentDateLabel').innerHTML = `${d.getDate()} ${months[d.getMonth()]} (${dows[d.getDay()]}) ${badges}`;
+
+  const tasks = getTasksForDate(currentDateStr);
+  const total = tasks.length;
+  const done = tasks.filter(t => t.done).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('progressText').textContent = `${pct}%`;
+  document.getElementById('doneCounterText').textContent = `${done} / ${total} дел`;
+  const circle = document.getElementById('progressCircle');
+  circle.style.strokeDashoffset = 125.6 - (125.6 * pct) / 100;
+
+  document.getElementById('dayFocusInput').value = (meta && meta.focus) ? meta.focus : '';
+
+  const unlockBtn = document.getElementById('unlockPastBtn');
+  if (isPastDate(currentDateStr)) {
+    unlockBtn.classList.remove('hidden');
+    unlockBtn.textContent = unlockedPastDates[currentDateStr] ? '🔓 Прошлое разблокировано' : '🔒 Прошлое (нажмите, чтобы править)';
+  } else {
+    unlockBtn.classList.add('hidden');
+  }
+}
+
+function renderDayView() {
+  const grid = document.getElementById('timelineGrid');
+  grid.innerHTML = '';
+  const startH = Number(state.settings.startHour);
+  const endH = Number(state.settings.endHour);
+  const hourH = Number(state.settings.hourHeight);
+  document.documentElement.style.setProperty('--hour-height', hourH + 'px');
+
+  for (let h = startH; h < endH; h++) {
+    const row = document.createElement('div');
+    row.className = 'hour-row';
+    const hhStr = String(h).padStart(2, '0') + ':00';
+    row.innerHTML = `<div class="hour-label">${hhStr}</div><div class="hour-slot" onclick="quickCreateAt('${hhStr}')"></div>`;
+    grid.appendChild(row);
+  }
+
+  // Линия текущего времени
+  if (currentDateStr === toISODate(new Date())) {
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    if (nowMin >= startH * 60 && nowMin <= endH * 60) {
+      const topPx = ((nowMin - startH * 60) / 60) * hourH;
+      const line = document.createElement('div');
+      line.className = 'now-line';
+      line.style.top = topPx + 'px';
+      grid.appendChild(line);
+    }
+  }
+
+  const tasks = getTasksForDate(currentDateStr);
+  const timed = tasks.filter(t => !t.untimed && t.start && t.end);
+  const untimed = tasks.filter(t => t.untimed || !t.start);
+
+  // Определение автооттенков для вложенных задач и конфликтов
+  const childCountByParent = {};
+  timed.forEach(t => {
+    if (t.parentId) {
+      childCountByParent[t.parentId] = (childCountByParent[t.parentId] || 0) + 1;
+      t._childIdx = childCountByParent[t.parentId];
+    }
+  });
+
+  timed.forEach(t => {
+    const sMin = timeToMin(t.start);
+    const eMin = Math.max(sMin + 15, timeToMin(t.end));
+    const topPx = ((sMin - startH * 60) / 60) * hourH;
+    const heightPx = Math.max(22, ((eMin - sMin) / 60) * hourH);
+
+    let bg = t.color || VINTAGE_PALETTE[0];
+    if (t.parentId) {
+      const parent = timed.find(p => p.id === t.parentId || p.sourceVirtId === t.parentId);
+      if (parent) {
+        const factor = Math.min(0.65, 0.22 + (t._childIdx || 1) * 0.12);
+        bg = lightenHex(parent.color || VINTAGE_PALETTE[0], factor);
+      }
+    }
+
+    // Проверка наезда одной независимой задачи на другую
+    const hasConflict = timed.some(other => {
+      if (other.id === t.id) return false;
+      if (other.id === t.parentId || t.id === other.parentId) return false;
+      if (t.parentId && other.parentId && t.parentId === other.parentId) return false;
+      const os = timeToMin(other.start);
+      const oe = timeToMin(other.end);
+      return sMin < oe && eMin > os;
+    });
+
+    const el = document.createElement('div');
+    el.className = 'task-block' + (t.parentId ? ' is-child' : '') + (t.done ? ' task-done' : '') + (hasConflict ? ' conflict' : '');
+    el.style.top = topPx + 'px';
+    el.style.height = heightPx + 'px';
+    el.style.backgroundColor = bg;
+
+    let checkHtml = '';
+    if (t.checklist && t.checklist.length && heightPx > 46) {
+      checkHtml = `<div class="sub-checklist-inline">${t.checklist.slice(0, 3).map(c => `${c.done ? '☑' : '☐'} ${c.text}`).join(' • ')}</div>`;
+    }
+
+    el.innerHTML = `
+      <div class="task-header">
+        <div class="task-check" onclick="event.stopPropagation(); toggleTaskDone('${t.id}')">${t.done ? '✓' : ''}</div>
+        <div class="task-title-text" onclick="openTaskModal('${t.id}')">${t.pinned ? '📌 ' : ''}${t.title}</div>
+        <span class="task-time-badge">${t.start}–${t.end}</span>
+        <span class="drag-handle" onpointerdown="startDragTask(event, '${t.id}')">⋮⋮</span>
+      </div>
+      ${checkHtml}
+    `;
+    grid.appendChild(el);
+  });
+
+  // Задачи без времени
+  const uList = document.getElementById('untimedList');
+  uList.innerHTML = untimed.length ? '' : '<div style="font-size:0.8rem;color:var(--text-muted);">Нет задач без времени</div>';
+  untimed.forEach(t => {
+    const row = document.createElement('div');
+    row.className = 'untimed-item' + (t.done ? ' task-done' : '');
+    row.style.backgroundColor = t.color || VINTAGE_PALETTE[3];
+    row.innerHTML = `
+      <div class="task-check" onclick="toggleTaskDone('${t.id}')">${t.done ? '✓' : ''}</div>
+      <div class="task-title-text" onclick="openTaskModal('${t.id}')">${t.title}</div>
+    `;
+    uList.appendChild(row);
+  });
+}
+
+/* === МАГНИТНОЕ ПЕРЕТАСКИВАНИЕ (АВТОСКЛЕЙКА КАК В CAPCUT) === */
+function startDragTask(e, taskId) {
+  if (isDateLocked(currentDateStr)) {
+    alert('Прошедший день заблокирован. Нажмите «Разблокировать» сверху, если нужно внести правки.');
+    return;
+  }
+  e.stopPropagation();
+  const block = e.target.closest('.task-block');
+  if (!block) return;
+  if (navigator.vibrate) navigator.vibrate(25);
+
+  const startY = e.clientY;
+  const origTop = parseFloat(block.style.top);
+  const hourH = Number(state.settings.hourHeight);
+  const startH = Number(state.settings.startHour);
+  block.classList.add('dragging');
+
+  const allTasks = getTasksForDate(currentDateStr).filter(t => !t.untimed && t.id !== taskId);
+  const targetTask = getTasksForDate(currentDateStr).find(t => t.id === taskId);
+  const dur = timeToMin(targetTask.end) - timeToMin(targetTask.start);
+
+  function onMove(ev) {
+    const dy = ev.clientY - startY;
+    let newTop = Math.max(0, origTop + dy);
+    let newStartMin = startH * 60 + Math.round((newTop / hourH) * 60 / 5) * 5;
+    let newEndMin = newStartMin + dur;
+
+    // Магнитная автосклейка к краям соседних задач (в пределах 10 минут)
+    allTasks.forEach(other => {
+      const os = timeToMin(other.start);
+      const oe = timeToMin(other.end);
+      if (Math.abs(newStartMin - oe) <= 10) {
+        newStartMin = oe;
+        newEndMin = newStartMin + dur;
+      } else if (Math.abs(newEndMin - os) <= 10) {
+        newEndMin = os;
+        newStartMin = newEndMin - dur;
+      }
+    });
+
+    block.style.top = (((newStartMin - startH * 60) / 60) * hourH) + 'px';
+    block.dataset.snapStart = minToTime(newStartMin);
+    block.dataset.snapEnd = minToTime(newEndMin);
+  }
+
+  function onUp() {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    block.classList.remove('dragging');
+    if (block.dataset.snapStart) {
+      const realTask = materializeTask(targetTask);
+      realTask.start = block.dataset.snapStart;
+      realTask.end = block.dataset.snapEnd;
+      saveAppState();
+      renderAll();
+    }
+  }
+
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+}
+
+/* === СДВИГ ДНЯ И ПЕРЕНОС НЕВЫПОЛНЕННОГО === */
+function shiftDayTasks(deltaMin) {
+  if (isDateLocked(currentDateStr)) return alert('День в прошлом заблокирован.');
+  const tasks = getTasksForDate(currentDateStr);
+  const parentsMoved = new Set();
+
+  tasks.forEach(t => {
+    if (t.untimed || t.done || t.pinned) return;
+    if (t.parentId) {
+      const parent = tasks.find(p => p.id === t.parentId || p.sourceVirtId === t.parentId);
+      if (parent && !parent.pinned) return; // сдвинется вместе с родителем
+    }
+    const real = materializeTask(t);
+    real.start = minToTime(timeToMin(real.start) + deltaMin);
+    real.end = minToTime(timeToMin(real.end) + deltaMin);
+    parentsMoved.add(real.id);
+    if (t.sourceVirtId) parentsMoved.add(t.sourceVirtId);
+  });
+
+  // Сдвигаем детей незакреплённых родителей
+  tasks.forEach(t => {
+    if (t.parentId && parentsMoved.has(t.parentId) && !t.pinned && !t.done) {
+      const real = materializeTask(t);
+      real.start = minToTime(timeToMin(real.start) + deltaMin);
+      real.end = minToTime(timeToMin(real.end) + deltaMin);
+    }
+  });
+
+  saveAppState();
+  renderAll();
+}
+
+function carryOverUnfinished() {
+  const tasks = getTasksForDate(currentDateStr).filter(t => !t.done);
+  if (!tasks.length) return alert('Все дела на этот день уже выполнены!');
+  const nextDate = new Date(parseISODate(currentDateStr));
+  nextDate.setDate(nextDate.getDate() + 1);
+  const nextStr = toISODate(nextDate);
+
+  tasks.forEach(t => {
+    const copy = Object.assign({}, t, {
+      id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      date: nextStr,
+      isVirtual: false,
+      sourceVirtId: null
+    });
+    state.tasks.push(copy);
+  });
+  saveAppState();
+  alert(`Перенесено дел на ${nextStr}: ${tasks.length}`);
+}
+
+/* === НЕДЕЛЯ И МЕСЯЦ === */
+function renderWeekView() {
+  const grid = document.getElementById('weekGrid');
+  grid.innerHTML = '';
+  const cur = parseISODate(currentDateStr);
+  const day = cur.getDay() || 7;
+  const monday = new Date(cur);
+  monday.setDate(cur.getDate() - day + 1);
+  const names = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  const todayStr = toISODate(new Date());
+
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    const dStr = toISODate(d);
+    const col = document.createElement('div');
+    col.className = 'week-col' + (dStr === todayStr ? ' today' : '');
+    col.ondragover = e => e.preventDefault();
+    col.ondrop = e => {
+      const tid = e.dataTransfer.getData('text/plain');
+      moveTaskToDate(tid, dStr);
+    };
+    col.innerHTML = `<div class="week-col-head" onclick="currentDateStr='${dStr}';switchCalView('day')">${names[i]}<br>${d.getDate()}</div>`;
+
+    const tasks = getTasksForDate(dStr).sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
+    tasks.forEach(t => {
+      const b = document.createElement('div');
+      b.className = 'mini-block';
+      b.style.backgroundColor = t.color || VINTAGE_PALETTE[0];
+      b.draggable = true;
+      b.ondragstart = e => e.dataTransfer.setData('text/plain', t.id);
+      b.onclick = () => { currentDateStr = dStr; openTaskModal(t.id); };
+      b.textContent = (t.start ? t.start + ' ' : '') + t.title;
+      col.appendChild(b);
+    });
+    grid.appendChild(col);
+  }
+}
+
+function renderMonthView() {
+  const grid = document.getElementById('monthGrid');
+  grid.innerHTML = '';
+  const cur = parseISODate(currentDateStr);
+  const first = new Date(cur.getFullYear(), cur.getMonth(), 1);
+  const startOffset = (first.getDay() || 7) - 1;
+  const startCell = new Date(first);
+  startCell.setDate(first.getDate() - startOffset);
+  const todayStr = toISODate(new Date());
+
+  for (let i = 0; i < 35; i++) {
+    const d = new Date(startCell);
+    d.setDate(startCell.getDate() + i);
+    const dStr = toISODate(d);
+    const cell = document.createElement('div');
+    cell.className = 'month-cell' + (dStr === todayStr ? ' today' : '') + (d.getMonth() !== cur.getMonth() ? ' other-month' : '');
+    const meta = state.dayMeta[dStr];
+    if (meta && meta.color) cell.style.backgroundColor = lightenHex(meta.color, 0.45);
+
+    cell.innerHTML = `<div class="month-day-num" onclick="currentDateStr='${dStr}';switchCalView('day')"><span>${d.getDate()}</span></div>`;
+    const tasks = getTasksForDate(dStr).slice(0, 3);
+    tasks.forEach(t => {
+      const b = document.createElement('div');
+      b.className = 'mini-block';
+      b.style.backgroundColor = t.color || VINTAGE_PALETTE[0];
+      b.textContent = t.title;
+      b.onclick = () => { currentDateStr = dStr; openTaskModal(t.id); };
+      cell.appendChild(b);
+    });
+    grid.appendChild(cell);
+  }
+}
+
+function moveTaskToDate(taskId, targetDate) {
+  if (isDateLocked(currentDateStr) || isDateLocked(targetDate)) return alert('Прошедшие дни защищены.');
+  const task = getTasksForDate(currentDateStr).find(t => t.id === taskId);
+  if (!task) return;
+  const real = materializeTask(task);
+  real.date = targetDate;
+  saveAppState();
+  renderAll();
+}
+
+/* === МОДАЛКА СОЗДАНИЯ / РЕДАКТИРОВАНИЯ ЗАДАЧИ === */
+function buildPalette(containerId, currentVal, onSelect) {
+  const wrap = document.getElementById(containerId);
+  wrap.innerHTML = '';
+  VINTAGE_PALETTE.forEach(hex => {
+    const dot = document.createElement('div');
+    dot.className = 'color-dot' + (hex === currentVal ? ' selected' : '');
+    dot.style.backgroundColor = hex;
+    dot.onclick = () => {
+      wrap.querySelectorAll('.color-dot').forEach(x => x.classList.remove('selected'));
+      dot.classList.add('selected');
+      onSelect(hex);
+    };
+    wrap.appendChild(dot);
+  });
+}
+
+function openTaskModal(taskId = null, forceUntimed = false, folderId = '') {
+  if (isDateLocked(currentDateStr) && !folderId) {
+    return alert('Прошедший день заблокирован от изменений.');
+  }
+  editingTaskId = taskId;
+  tempChecklist = [];
+  tempAttachments = [];
+  tempMultiDates = [];
+
+  // Заполняем селекты шаблонов, родителей и папок
+  const pSel = document.getElementById('taskPresetSelect');
+  pSel.innerHTML = '<option value="">— Своя задача —</option>' +
+    state.presets.map(p => `<option value="${p.id}">${p.title} (${p.duration} мин)</option>`).join('');
+
+  const parentSel = document.getElementById('taskParentSelect');
+  const dayTasks = getTasksForDate(currentDateStr).filter(t => !t.parentId && t.id !== taskId && !t.untimed);
+  parentSel.innerHTML = '<option value="">— Самостоятельная задача —</option>' +
+    dayTasks.map(t => `<option value="${t.id}">${t.title} (${t.start}–${t.end})</option>`).join('');
+
+  const fSel = document.getElementById('taskFolderSelect');
+  fSel.innerHTML = '<option value="">— В календарь —</option>' +
+    state.folders.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+
+  // Быстрая длительность
+  const qWrap = document.getElementById('quickDurationBtns');
+  qWrap.innerHTML = state.settings.quickDurations.map(m =>
+    `<button type="button" class="btn-secondary" onclick="applyQuickDuration(${m})">+${m} мин</button>`
+  ).join('');
+
+  if (taskId) {
+    const t = getTasksForDate(currentDateStr).find(x => x.id === taskId) || state.tasks.find(x => x.id === taskId);
+    document.getElementById('taskModalHeading').textContent = 'Редактировать задачу';
+    document.getElementById('taskTitle').value = t.title;
+    document.getElementById('taskParentSelect').value = t.parentId || '';
+    document.getElementById('taskUntimedCheck').checked = !!t.untimed;
+    document.getElementById('taskStart').value = t.start || '09:00';
+    document.getElementById('taskEnd').value = t.end || '10:00';
+    document.getElementById('taskDate').value = t.date || currentDateStr;
+    document.getElementById('taskFolderSelect').value = t.folderId || '';
+    document.getElementById('taskTags').value = (t.tags || []).join(' ');
+    document.getElementById('taskPinned').checked = !!t.pinned;
+    document.getElementById('taskNotify').checked = t.notify !== false;
+    document.getElementById('taskNotes').value = t.notes || '';
+    selectedTaskColor = t.color || VINTAGE_PALETTE[0];
+    tempChecklist = JSON.parse(JSON.stringify(t.checklist || []));
+    tempAttachments = JSON.parse(JSON.stringify(t.attachments || []));
+    document.getElementById('deleteTaskBtn').classList.remove('hidden');
+  } else {
+    document.getElementById('taskModalHeading').textContent = 'Новая задача';
+    document.getElementById('taskTitle').value = '';
+    document.getElementById('taskParentSelect').value = '';
+    document.getElementById('taskUntimedCheck').checked = forceUntimed;
+    document.getElementById('taskStart').value = '09:00';
+    document.getElementById('taskEnd').value = '10:00';
+    document.getElementById('taskDate').value = currentDateStr;
+    document.getElementById('taskFolderSelect').value = folderId || '';
+    document.getElementById('taskTags').value = '';
+    document.getElementById('taskPinned').checked = false;
+    document.getElementById('taskNotify').checked = true;
+    document.getElementById('taskNotes').value = '';
+    document.getElementById('repeatType').value = 'none';
+    selectedTaskColor = VINTAGE_PALETTE[0];
+    document.getElementById('deleteTaskBtn').classList.add('hidden');
+  }
+
+  toggleTimeFields();
+  renderRepeatOptions();
+  renderChecklistEditor();
+  renderAttachments();
+  renderMultiCopyList();
+  buildPalette('taskPalette', selectedTaskColor, c => { selectedTaskColor = c; });
+  document.getElementById('taskModal').classList.add('open');
+}
+
+function quickCreateAt(hhStr) {
+  openTaskModal();
+  document.getElementById('taskStart').value = hhStr;
+  document.getElementById('taskEnd').value = minToTime(timeToMin(hhStr) + 60);
+}
+
+function applyPresetToForm() {
+  const pid = document.getElementById('taskPresetSelect').value;
+  const p = state.presets.find(x => x.id === pid);
+  if (!p) return;
+  document.getElementById('taskTitle').value = p.title;
+  selectedTaskColor = p.color;
+  buildPalette('taskPalette', selectedTaskColor, c => { selectedTaskColor = c; });
+  applyQuickDuration(p.duration);
+}
+
+function applyQuickDuration(mins) {
+  const s = document.getElementById('taskStart').value || '09:00';
+  document.getElementById('taskEnd').value = minToTime(timeToMin(s) + Number(mins));
+}
+
+function onParentChange() {
+  const pid = document.getElementById('taskParentSelect').value;
+  if (!pid) return;
+  const parent = getTasksForDate(currentDateStr).find(t => t.id === pid);
+  if (parent) {
+    selectedTaskColor = lightenHex(parent.color || VINTAGE_PALETTE[0], 0.3);
+    buildPalette('taskPalette', selectedTaskColor, c => { selectedTaskColor = c; });
+  }
+}
+
+function toggleTimeFields() {
+  const hide = document.getElementById('taskUntimedCheck').checked;
+  document.getElementById('timeFieldsWrap').classList.toggle('hidden', hide);
+}
+
+function renderRepeatOptions() {
+  const type = document.getElementById('repeatType').value;
+  const det = document.getElementById('repeatDetails');
+  det.classList.toggle('hidden', type === 'none');
+  document.getElementById('repeatIntervalRow').classList.toggle('hidden', type === 'yearly');
+  document.getElementById('repeatWeekdaysRow').classList.toggle('hidden', type !== 'weeks');
+  document.getElementById('repeatMonthDaysRow').classList.toggle('hidden', type !== 'months');
+  document.getElementById('repeatBirthYearRow').classList.toggle('hidden', type !== 'yearly');
+  document.getElementById('repeatFrom').value = document.getElementById('taskDate').value || currentDateStr;
+}
+
+function addCheckItemToEditor() {
+  const inp = document.getElementById('newCheckItemText');
+  if (!inp.value.trim()) return;
+  tempChecklist.push({ text: inp.value.trim(), done: false });
+  inp.value = '';
+  renderChecklistEditor();
+}
+
+function renderChecklistEditor() {
+  const wrap = document.getElementById('checklistEditor');
+  wrap.innerHTML = tempChecklist.map((item, idx) => `
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+      <input type="checkbox" ${item.done ? 'checked' : ''} onchange="tempChecklist[${idx}].done=this.checked">
+      <span style="flex:1;font-size:0.85rem;">${item.text}</span>
+      <button type="button" class="btn-secondary" style="padding:2px 6px;" onclick="tempChecklist.splice(${idx},1);renderChecklistEditor()">✕</button>
+    </div>
+  `).join('');
+}
+
+function handleFileAttach(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    if (file.type.startsWith('image/')) {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 800 / Math.max(img.width, img.height));
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        tempAttachments.push({ name: file.name, type: 'image', data: canvas.toDataURL('image/jpeg', 0.72) });
+        renderAttachments();
+      };
+      img.src = ev.target.result;
+    } else {
+      tempAttachments.push({ name: file.name, type: 'file', data: ev.target.result });
+      renderAttachments();
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderAttachments() {
+  const wrap = document.getElementById('attachedFilesList');
+  wrap.innerHTML = tempAttachments.map((a, idx) =>
+    a.type === 'image'
+      ? `<div style="position:relative;"><img src="${a.data}" style="width:56px;height:56px;object-fit:cover;border-radius:10px;"><button onclick="tempAttachments.splice(${idx},1);renderAttachments()" style="position:absolute;top:-4px;right:-4px;border:none;border-radius:50%;background:#B03A2E;color:#fff;width:18px;height:18px;font-size:10px;">✕</button></div>`
+      : `<span class="chip-btn">📄 ${a.name} <b onclick="tempAttachments.splice(${idx},1);renderAttachments()">✕</b></span>`
+  ).join('');
+}
+
+function addMultiCopyDate() {
+  const val = document.getElementById('multiCopyDatePicker').value;
+  if (val && !tempMultiDates.includes(val)) {
+    tempMultiDates.push(val);
+    renderMultiCopyList();
+  }
+}
+
+function renderMultiCopyList() {
+  document.getElementById('multiCopyDatesList').innerHTML = tempMultiDates.map((d, i) =>
+    `<span class="chip-btn">${d} <b onclick="tempMultiDates.splice(${i},1);renderMultiCopyList()">✕</b></span>`
+  ).join('');
+}
+
+function saveTaskFromModal() {
+  const title = document.getElementById('taskTitle').value.trim();
+  if (!title) return alert('Введите название задачи');
+
+  const data = {
+    title,
+    parentId: document.getElementById('taskParentSelect').value || null,
+    untimed: document.getElementById('taskUntimedCheck').checked,
+    start: document.getElementById('taskStart').value,
+    end: document.getElementById('taskEnd').value,
+    color: selectedTaskColor,
+    date: document.getElementById('taskDate').value || currentDateStr,
+    folderId: document.getElementById('taskFolderSelect').value || null,
+    tags: document.getElementById('taskTags').value.split(/\s+/).filter(Boolean),
+    pinned: document.getElementById('taskPinned').checked,
+    notify: document.getElementById('taskNotify').checked,
+    notes: document.getElementById('taskNotes').value,
+    checklist: tempChecklist,
+    attachments: tempAttachments
+  };
+
+  const repType = document.getElementById('repeatType').value;
+  if (repType !== 'none' && !editingTaskId) {
+    const weekdays = Array.from(document.querySelectorAll('#repeatWeekdaysPills .w-pill.active')).map(el => Number(el.dataset.d));
+    const monthDays = document.getElementById('repeatMonthDays').value.split(',').map(s => Number(s.trim())).filter(n => n >= 1 && n <= 31);
+    state.rules.push({
+      id: 'r_' + Date.now(),
+      title: data.title,
+      type: repType,
+      interval: Number(document.getElementById('repeatInterval').value) || 1,
+      weekdays,
+      monthDays,
+      startYear: document.getElementById('repeatStartYear').value || null,
+      from: document.getElementById('repeatFrom').value || data.date,
+      until: document.getElementById('repeatUntil').value || null,
+      template: data
+    });
+  } else if (editingTaskId) {
+    const virt = getTasksForDate(currentDateStr).find(t => t.id === editingTaskId);
+    if (virt && virt.isVirtual) {
+      const real = materializeTask(virt);
+      Object.assign(real, data);
+    } else {
+      const idx = state.tasks.findIndex(t => t.id === editingTaskId);
+      if (idx !== -1) Object.assign(state.tasks[idx], data);
+    }
+  } else {
+    state.tasks.push(Object.assign({ id: 't_' + Date.now(), done: false }, data));
+  }
+
+  tempMultiDates.forEach(dStr => {
+    if (!isDateLocked(dStr)) {
+      state.tasks.push(Object.assign({}, data, {
+        id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: dStr,
+        done: false
+      }));
+    }
+  });
+
+  saveAppState();
+  closeModal('taskModal');
+  renderAll();
+}
+
+function deleteCurrentTask() {
+  if (!editingTaskId) return;
+  const virt = getTasksForDate(currentDateStr).find(t => t.id === editingTaskId);
+  if (virt && virt.isVirtual) {
+    state.exceptions[currentDateStr] = state.exceptions[currentDateStr] || [];
+    state.exceptions[currentDateStr].push(virt.id);
+  } else {
+    state.tasks = state.tasks.filter(t => t.id !== editingTaskId);
+  }
+  saveAppState();
+  closeModal('taskModal');
+  renderAll();
+}
+
+function toggleTaskDone(taskId) {
+  if (isDateLocked(currentDateStr)) return alert('Разблокируйте прошлый день сверху, чтобы менять отметки.');
+  const task = getTasksForDate(currentDateStr).find(t => t.id === taskId);
+  if (!task) return;
+  const real = materializeTask(task);
+  real.done = !real.done;
+  saveAppState();
+  renderAll();
+}
+
+/* === ПАПКИ, ШАБЛОНЫ, ТЕГИ И НАСТРОЙКИ === */
+function createFolder() {
+  const name = prompt('Название новой папки:');
+  if (!name || !name.trim()) return;
+  state.folders.push({ id: 'f_' + Date.now(), name: name.trim() });
+  saveAppState();
+  renderFolders();
+}
+
+function renderFolders() {
+  const wrap = document.getElementById('foldersContainer');
+  wrap.innerHTML = state.folders.map(f => {
+    const items = state.tasks.filter(t => t.folderId === f.id);
+    return `
+      <div style="margin-bottom:12px; padding:10px; background:var(--bg-soft); border-radius:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <b>📁 ${f.name}</b>
+          <button class="btn-secondary" style="padding:3px 8px;" onclick="openTaskModal(null, true, '${f.id}')">+ Дело</button>
+        </div>
+        ${items.map(t => `<div class="untimed-item" style="background:${t.color || '#FFFDF9'}" onclick="openTaskModal('${t.id}')">${t.title}</div>`).join('') || '<span style="font-size:0.78rem;color:var(--text-muted);">Пусто</span>'}
+      </div>
+    `;
+  }).join('');
+}
+
+function openPresetModal() {
+  buildPalette('presetPalette', selectedPresetColor, c => { selectedPresetColor = c; });
+  document.getElementById('presetModal').classList.add('open');
+}
+
+function savePreset() {
+  const title = document.getElementById('presetTitle').value.trim();
+  if (!title) return;
+  state.presets.push({
+    id: 'p_' + Date.now(),
+    title,
+    duration: Number(document.getElementById('presetDuration').value) || 60,
+    color: selectedPresetColor
+  });
+  saveAppState();
+  closeModal('presetModal');
+  renderTemplates();
+}
+
+let tempCycleItems = [];
+function openCycleModal() {
+  tempCycleItems = [];
+  document.getElementById('cycleAnchorDate').value = currentDateStr;
+  renderCycleEditor();
+  document.getElementById('cycleModal').classList.add('open');
+}
+
+function renderCycleEditor() {
+  const wCount = Number(document.getElementById('cycleWeeksCount').value);
+  const dows = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  const dowNums = [1, 2, 3, 4, 5, 6, 0];
+  let html = '';
+  for (let w = 0; w < wCount; w++) {
+    html += `<div style="margin-top:8px;padding:8px;background:var(--bg-soft);border-radius:12px;"><b>Неделя ${w + 1}</b>`;
+    html += `<div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;">
+      <select id="cyDow_${w}" class="form-select" style="width:auto;">${dows.map((n, i) => `<option value="${dowNums[i]}">${n}</option>`).join('')}</select>
+      <input type="text" id="cyTitle_${w}" class="form-input" style="flex:1;" placeholder="Занятие / событие">
+      <input type="time" id="cyStart_${w}" class="form-input" style="width:auto;" value="09:00">
+      <input type="time" id="cyEnd_${w}" class="form-input" style="width:auto;" value="10:30">
+      <button type="button" class="btn-secondary" onclick="addCycleItem(${w})">+</button>
+    </div>`;
+    const list = tempCycleItems.filter(it => it.week === w);
+    html += list.map(it => `<div style="font-size:0.8rem;margin-top:4px;">• ${it.title} (${it.start}–${it.end})</div>`).join('');
+    html += `</div>`;
+  }
+  document.getElementById('cycleItemsEditor').innerHTML = html;
+}
+
+function addCycleItem(w) {
+  const title = document.getElementById(`cyTitle_${w}`).value.trim();
+  if (!title) return;
+  tempCycleItems.push({
+    id: 'ci_' + Date.now() + Math.random().toString(36).slice(2, 5),
+    week: w,
+    dow: Number(document.getElementById(`cyDow_${w}`).value),
+    title,
+    start: document.getElementById(`cyStart_${w}`).value,
+    end: document.getElementById(`cyEnd_${w}`).value,
+    color: VINTAGE_PALETTE[(w * 3) % VINTAGE_PALETTE.length]
+  });
+  renderCycleEditor();
+}
+
+function saveCycleSchedule() {
+  const name = document.getElementById('cycleName').value.trim() || 'Цикличное расписание';
+  state.cycles.push({
+    id: 'cyc_' + Date.now(),
+    name,
+    weeksCount: Number(document.getElementById('cycleWeeksCount').value),
+    anchorDate: document.getElementById('cycleAnchorDate').value,
+    items: tempCycleItems
+  });
+  saveAppState();
+  closeModal('cycleModal');
+  renderAll();
+}
+
+function renderTemplates() {
+  document.getElementById('cyclesList').innerHTML = state.cycles.map((c, i) => `
+    <div class="untimed-item" style="background:var(--bg-soft);color:var(--text-main);">
+      <span style="flex:1;"><b>${c.name}</b> (${c.weeksCount} нед., с ${c.anchorDate})</span>
+      <button class="btn-secondary" onclick="state.cycles.splice(${i},1);saveAppState();renderAll()">🗑️</button>
+    </div>
+  `).join('') || '<div style="font-size:0.8rem;color:var(--text-muted);">Нет активных расписаний</div>';
+
+  document.getElementById('presetsList').innerHTML = state.presets.map((p, i) => `
+    <div class="untimed-item" style="background:${p.color};">
+      <span style="flex:1;"><b>${p.title}</b> (${p.duration} мин)</span>
+      <button class="btn-secondary" onclick="state.presets.splice(${i},1);saveAppState();renderTemplates()">🗑️</button>
+    </div>
+  `).join('');
+}
+
+function renderTagsTab() {
+  const allTags = new Set(['#праздник']);
+  state.tasks.forEach(t => (t.tags || []).forEach(tag => allTags.add(tag)));
+  Object.values(state.dayMeta).forEach(m => { if (m.tag) allTags.add('#' + m.tag.replace(/^#/, '')); });
+
+  document.getElementById('tagsFilterBar').innerHTML = Array.from(allTags).map(tag =>
+    `<button class="chip-btn" style="${activeTagFilter === tag ? 'background:var(--accent);color:#fff;' : ''}" onclick="activeTagFilter='${activeTagFilter === tag ? '' : tag}';renderTagsTab()">${tag}</button>`
+  ).join('');
+
+  let daysHtml = '<div class="section-title"><span>🗓️ Отмеченные дни и праздники</span></div>';
+  Object.entries(RU_HOLIDAYS).forEach(([mmdd, name]) => {
+    if (!activeTagFilter || activeTagFilter === '#праздник') {
+      daysHtml += `<div style="font-size:0.82rem;padding:4px 0;">🎉 <b>${mmdd}</b> — ${name} (#праздник)</div>`;
+    }
+  });
+  Object.entries(state.dayMeta).forEach(([dStr, m]) => {
+    if (m.tag && (!activeTagFilter || activeTagFilter === '#' + m.tag.replace(/^#/, ''))) {
+      daysHtml += `<div style="font-size:0.82rem;padding:4px 0;">🏷️ <b>${dStr}</b> — ${m.tag}</div>`;
+    }
+  });
+  document.getElementById('taggedDaysList').innerHTML = daysHtml;
+
+  const matchedTasks = activeTagFilter
+    ? state.tasks.filter(t => (t.tags || []).includes(activeTagFilter))
+    : state.tasks.filter(t => t.tags && t.tags.length);
+  document.getElementById('taggedTasksList').innerHTML = matchedTasks.map(t =>
+    `<div class="untimed-item" style="background:${t.color || '#FFFDF9'}" onclick="openTaskModal('${t.id}')">${t.date || 'Папка'}: ${t.title}</div>`
+  ).join('');
+}
+
+/* === НАВИГАЦИЯ, ТЕМА И НАСТРОЙКИ === */
+function switchCalView(v) {
+  currentCalView = v;
+  document.querySelectorAll('.view-tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  document.getElementById('view-day').classList.toggle('hidden', v !== 'day');
+  document.getElementById('view-week').classList.toggle('hidden', v !== 'week');
+  document.getElementById('view-month').classList.toggle('hidden', v !== 'month');
+  renderAll();
+}
+
+function switchMainTab(tab, btn) {
+  ['calendar', 'folders', 'templates', 'tags'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  document.getElementById('calendarViewSwitcher').classList.toggle('hidden', tab !== 'calendar');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  btn.classList.add('active');
+  renderAll();
+}
+
+function shiftDate(step) {
+  const d = parseISODate(currentDateStr);
+  if (currentCalView === 'day') d.setDate(d.getDate() + step);
+  if (currentCalView === 'week') d.setDate(d.getDate() + step * 7);
+  if (currentCalView === 'month') d.setMonth(d.getMonth() + step);
+  currentDateStr = toISODate(d);
+  renderAll();
+}
+
+function goToday() {
+  currentDateStr = toISODate(new Date());
+  renderAll();
+}
+
+function toggleUnlockPast() {
+  unlockedPastDates[currentDateStr] = !unlockedPastDates[currentDateStr];
+  renderAll();
+}
+
+function saveDayFocus() {
+  state.dayMeta[currentDateStr] = state.dayMeta[currentDateStr] || {};
+  state.dayMeta[currentDateStr].focus = document.getElementById('dayFocusInput').value;
+  saveAppState();
+}
+
+function openDayTagModal() {
+  const m = state.dayMeta[currentDateStr] || {};
+  document.getElementById('dayTagInput').value = m.tag || '';
+  selectedDayColor = m.color || VINTAGE_PALETTE[5];
+  buildPalette('dayTagPalette', selectedDayColor, c => { selectedDayColor = c; });
+  document.getElementById('dayTagModal').classList.add('open');
+}
+
+function saveDayTag() {
+  state.dayMeta[currentDateStr] = state.dayMeta[currentDateStr] || {};
+  state.dayMeta[currentDateStr].tag = document.getElementById('dayTagInput').value.trim();
+  state.dayMeta[currentDateStr].color = selectedDayColor;
+  saveAppState();
+  closeModal('dayTagModal');
+  renderAll();
+}
+
+function changeZoom(delta) {
+  state.settings.hourHeight = Math.max(40, Math.min(120, Number(state.settings.hourHeight) + delta));
+  saveAppState();
+  renderDayView();
+}
+
+function toggleTheme() {
+  state.settings.darkTheme = !state.settings.darkTheme;
+  applyThemeAndFont();
+  saveAppState();
+}
+
+function applyThemeAndFont() {
+  document.body.classList.toggle('dark-theme', !!state.settings.darkTheme);
+  document.getElementById('themeBtn').textContent = state.settings.darkTheme ? '☀️' : '🌙';
+  document.documentElement.style.setProperty('--font-scale', state.settings.fontScale || 1);
+}
+
+function openSettings() {
+  document.getElementById('fontScaleRange').value = state.settings.fontScale || 1;
+  document.getElementById('fontScaleVal').textContent = Math.round((state.settings.fontScale || 1) * 100) + '%';
+  document.getElementById('setStartHour').value = state.settings.startHour;
+  document.getElementById('setEndHour').value = state.settings.endHour;
+  document.getElementById('setQuickDurations').value = state.settings.quickDurations.join(', ');
+  document.getElementById('settingsModal').classList.add('open');
+}
+
+function updateFontScale(val) {
+  state.settings.fontScale = Number(val);
+  document.getElementById('fontScaleVal').textContent = Math.round(val * 100) + '%';
+  applyThemeAndFont();
+}
+
+function saveSettings() {
+  state.settings.startHour = Number(document.getElementById('setStartHour').value) || 8;
+  state.settings.endHour = Number(document.getElementById('setEndHour').value) || 23;
+  const q = document.getElementById('setQuickDurations').value.split(',').map(s => Number(s.trim())).filter(n => n > 0);
+  if (q.length) state.settings.quickDurations = q;
+  saveAppState();
+  closeModal('settingsModal');
+  renderAll();
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `MyPlanner_${toISODate(new Date())}.json`;
+  a.click();
+}
+
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      state = JSON.parse(ev.target.result);
+      saveAppState();
+      renderAll();
+      alert('Данные успешно восстановлены!');
+    } catch (_) {
+      alert('Не удалось прочитать файл резервной копии.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+loadAppState();
+renderAll();
+</script>
+</body>
+</html>
