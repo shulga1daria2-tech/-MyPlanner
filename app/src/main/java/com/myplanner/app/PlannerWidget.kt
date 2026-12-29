@@ -6,10 +6,12 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.widget.RemoteViews
 import org.json.JSONObject
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -66,8 +68,42 @@ class PlannerWidget : AppWidgetProvider() {
 
     private fun updateAppWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {
         val views = RemoteViews(context.packageName, R.layout.widget_layout)
-        val todayStr = SimpleDateFormat("d MMMM", Locale("ru")).format(Date())
-        views.setTextViewText(R.id.widget_title, "📅 Сегодня, $todayStr")
+        val todayStr = SimpleDateFormat("d MMMM, EEEE", Locale("ru")).format(Date())
+        views.setTextViewText(R.id.widget_title, todayStr.replaceFirstChar { it.uppercase() })
+
+        // Заполняем полосу недели Пн - Вс
+        val cal = Calendar.getInstance()
+        val todayDay = cal.get(Calendar.DAY_OF_YEAR)
+        val dow = cal.get(Calendar.DAY_OF_WEEK)
+        val offsetToMonday = if (dow == Calendar.SUNDAY) -6 else Calendar.MONDAY - dow
+        cal.add(Calendar.DAY_OF_MONTH, offsetToMonday)
+
+        val dayNames = arrayOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс")
+        val dayIds = arrayOf(R.id.wd_0, R.id.wd_1, R.id.wd_2, R.id.wd_3, R.id.wd_4, R.id.wd_5, R.id.wd_6)
+
+        val prefs = context.getSharedPreferences("MyPlannerPrefs", Context.MODE_PRIVATE)
+        val raw = prefs.getString("planner_data", "") ?: ""
+        val weekCounts = try {
+            if (raw.isNotEmpty()) JSONObject(raw).optJSONObject("widgetWeekCounts") else null
+        } catch (_: Exception) { null }
+        val isoFmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+
+        for (i in 0..6) {
+            val dNum = cal.get(Calendar.DAY_OF_MONTH)
+            val iso = isoFmt.format(cal.time)
+            val cnt = weekCounts?.optInt(iso, 0) ?: 0
+            val label = if (cnt > 0) "${dayNames[i]}\n$dNum ($cnt)" else "${dayNames[i]}\n$dNum"
+            views.setTextViewText(dayIds[i], label)
+
+            if (cal.get(Calendar.DAY_OF_YEAR) == todayDay) {
+                views.setTextColor(dayIds[i], Color.parseColor("#B86B43"))
+                views.setInt(dayIds[i], "setBackgroundColor", Color.parseColor("#E6D5C3"))
+            } else {
+                views.setTextColor(dayIds[i], Color.parseColor("#3A2A1E"))
+                views.setInt(dayIds[i], "setBackgroundColor", Color.TRANSPARENT)
+            }
+            cal.add(Calendar.DAY_OF_MONTH, 1)
+        }
 
         val serviceIntent = Intent(context, WidgetService::class.java).apply {
             putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
