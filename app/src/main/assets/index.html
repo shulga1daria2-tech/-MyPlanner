@@ -2452,27 +2452,15 @@ function exportJSON() {
   a.click();
 }
 
-function importJSON(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    try {
-      state = JSON.parse(ev.target.result);
-      saveAppState();
-      renderAll();
-      alert('Данные восстановлены.');
-    } catch (_) {
-      alert('Ошибка чтения файла.');
-    }
-  };
-  reader.readAsText(file);
+function exportJSON() {
+  const json = JSON.stringify(state, null, 2);
+  if (window.AndroidBridge && AndroidBridge.exportBackup) {
+    AndroidBridge.exportBackup(json);
+    return;
+  }
+  const blob = new Blob([json], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `MyPlanner_${toISODate(new Date())}.json`;
+  a.click();
 }
-
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-loadAppState();
-renderAll();
-</script>
-</body>
-</html>
