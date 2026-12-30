@@ -48,3 +48,10 @@ jobs:
         with:
           name: MyPlanner-APK
           path: app-signed.apk
+      - name: Sync Web App for iOS
+        run: |
+          cp app/src/main/assets/index.html index.html
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add index.html
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Sync iOS web version" && git push)
