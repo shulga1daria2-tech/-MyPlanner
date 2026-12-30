@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.util.TypedValue
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 import androidx.work.Worker
@@ -26,6 +27,7 @@ class WidgetItemFactory(private val context: Context) : RemoteViewsService.Remot
 
     data class WTask(val id: String, val time: String, val title: String, val done: Boolean)
     private val items = mutableListOf<WTask>()
+    private var fontSizeSp = 15f
 
     override fun onCreate() {}
 
@@ -36,7 +38,18 @@ class WidgetItemFactory(private val context: Context) : RemoteViewsService.Remot
             val raw = prefs.getString("planner_data", "") ?: return
             if (raw.isEmpty()) return
             val root = JSONObject(raw)
-            val arr = root.optJSONArray("widgetToday") ?: return
+
+            val wCfg = root.optJSONObject("widgetSettings")
+            fontSizeSp = (wCfg?.optDouble("fontSize", 15.0) ?: 15.0).toFloat()
+
+            val selectedDate = prefs.getString("widget_selected_date", "") ?: ""
+            val byDate = root.optJSONObject("widgetByDate")
+            val arr = if (selectedDate.isNotEmpty() && byDate != null && byDate.has(selectedDate)) {
+                byDate.optJSONArray(selectedDate)
+            } else {
+                root.optJSONArray("widgetToday")
+            } ?: return
+
             for (i in 0 until arr.length()) {
                 val obj = arr.getJSONObject(i)
                 items.add(
@@ -59,9 +72,10 @@ class WidgetItemFactory(private val context: Context) : RemoteViewsService.Remot
         if (position >= items.size) return views
         val item = items[position]
 
-        views.setTextViewText(R.id.widget_item_check, if (item.done) "☑" else "☐")
+        views.setTextViewText(R.id.widget_item_check, if (item.done) "●" else "○")
         views.setTextViewText(R.id.widget_item_time, item.time)
         views.setTextViewText(R.id.widget_item_title, item.title)
+        views.setTextViewTextSize(R.id.widget_item_title, TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
 
         val fillInIntent = Intent().apply {
             putExtra(PlannerWidget.EXTRA_TASK_ID, item.id)
