@@ -32,7 +32,7 @@ class QuickNoteActivity : Activity() {
         }
 
         val titleView = TextView(this).apply {
-            text = "⚡ Быстрая заметка"
+            text = "⚡︎ Быстрая заметка"
             textSize = 18f
             setTextColor(Color.parseColor("#4A3525"))
             setPadding(0, 0, 0, 24)
