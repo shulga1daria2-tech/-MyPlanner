@@ -21,6 +21,7 @@ class PlannerWidget : AppWidgetProvider() {
         const val ACTION_TOGGLE_TASK = "com.myplanner.app.ACTION_TOGGLE_TASK"
         const val ACTION_SELECT_DAY = "com.myplanner.app.ACTION_SELECT_DAY"
         const val ACTION_SHIFT_WEEK = "com.myplanner.app.ACTION_SHIFT_WEEK"
+        const val ACTION_RESET_TODAY = "com.myplanner.app.ACTION_RESET_TODAY"
         const val EXTRA_TASK_ID = "extra_task_id"
         const val EXTRA_DATE_ISO = "extra_date_iso"
         const val EXTRA_WEEK_DELTA = "extra_week_delta"
@@ -55,6 +56,16 @@ class PlannerWidget : AppWidgetProvider() {
                 val delta = intent.getIntExtra(EXTRA_WEEK_DELTA, 0)
                 val curOffset = prefs.getInt("widget_week_offset", 0) + delta
                 prefs.edit().putInt("widget_week_offset", curOffset).apply()
+                onUpdate(context, manager, ids)
+            }
+            ACTION_RESET_TODAY -> {
+                val isoFmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                val todayIso = isoFmt.format(Calendar.getInstance().time)
+                prefs.edit()
+                    .putInt("widget_week_offset", 0)
+                    .putString("widget_selected_date", todayIso)
+                    .apply()
+                manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_list)
                 onUpdate(context, manager, ids)
             }
         }
@@ -98,15 +109,17 @@ class PlannerWidget : AppWidgetProvider() {
         val raw = prefs.getString("planner_data", "") ?: ""
         val root = try { if (raw.isNotEmpty()) JSONObject(raw) else null } catch (_: Exception) { null }
 
-        // Настройки внешнего вида виджета (цвет, прозрачность)
         val wCfg = root?.optJSONObject("widgetSettings")
         val bgHex = wCfg?.optString("bgColor", "#FAF7F2") ?: "#FAF7F2"
         val alphaPct = wCfg?.optInt("alpha", 96) ?: 96
         try {
-            val baseColor = Color.parseColor(bgHex)
-            val alphaInt = (alphaPct.coerceIn(20, 100) * 255) / 100
-            views.setInt(R.id.widget_bg_img, "setColorFilter", baseColor)
-            views.setInt(R.id.widget_bg_img, "setImageAlpha", alphaInt)
+            val alphaInt = (alphaPct.coerceIn(0, 100) * 255) / 100
+            if (bgHex == "none") {
+                views.setInt(R.id.widget_bg_img, "setImageAlpha", 0)
+            } else {
+                views.setInt(R.id.widget_bg_img, "setColorFilter", Color.parseColor(bgHex))
+                views.setInt(R.id.widget_bg_img, "setImageAlpha", alphaInt)
+            }
         } catch (_: Exception) { }
 
         val isoFmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
@@ -114,7 +127,6 @@ class PlannerWidget : AppWidgetProvider() {
         var selectedIso = prefs.getString("widget_selected_date", "") ?: ""
         if (selectedIso.isEmpty()) selectedIso = todayIso
 
-        // Заголовок выбранного дня
         val headerText = try {
             val parsed = isoFmt.parse(selectedIso)
             if (parsed != null) {
@@ -123,7 +135,6 @@ class PlannerWidget : AppWidgetProvider() {
         } catch (_: Exception) { selectedIso }
         views.setTextViewText(R.id.widget_title, headerText)
 
-        // Листание недель
         val weekOffset = prefs.getInt("widget_week_offset", 0)
         val cal = Calendar.getInstance()
         cal.add(Calendar.WEEK_OF_YEAR, weekOffset)
@@ -161,17 +172,13 @@ class PlannerWidget : AppWidgetProvider() {
                 putExtra(EXTRA_DATE_ISO, iso)
             }
             val selPending = PendingIntent.getBroadcast(
-                context,
-                (100 + i),
-                selIntent,
+                context, (100 + i), selIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(colIds[i], selPending)
-
             cal.add(Calendar.DAY_OF_MONTH, 1)
         }
 
-        // Кнопки листания недели
         val prevPending = PendingIntent.getBroadcast(
             context, 201,
             Intent(context, PlannerWidget::class.java).apply { action = ACTION_SHIFT_WEEK; putExtra(EXTRA_WEEK_DELTA, -1) },
@@ -182,10 +189,15 @@ class PlannerWidget : AppWidgetProvider() {
             Intent(context, PlannerWidget::class.java).apply { action = ACTION_SHIFT_WEEK; putExtra(EXTRA_WEEK_DELTA, 1) },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+        val todayPending = PendingIntent.getBroadcast(
+            context, 207,
+            Intent(context, PlannerWidget::class.java).apply { action = ACTION_RESET_TODAY },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
         views.setOnClickPendingIntent(R.id.widget_prev_week, prevPending)
         views.setOnClickPendingIntent(R.id.widget_next_week, nextPending)
+        views.setOnClickPendingIntent(R.id.widget_today_btn, todayPending)
 
-        // Кнопка Быстрая заметка (⚡)
         val qnPending = PendingIntent.getActivity(
             context, 203,
             Intent(context, QuickNoteActivity::class.java).apply { flags = Intent.FLAG_ACTIVITY_NEW_TASK },
@@ -193,7 +205,6 @@ class PlannerWidget : AppWidgetProvider() {
         )
         views.setOnClickPendingIntent(R.id.widget_quick_note_btn, qnPending)
 
-        // Кнопка + (Добавить задачу на выбранный день)
         val addPending = PendingIntent.getActivity(
             context, 204,
             Intent(context, MainActivity::class.java).apply {
@@ -205,7 +216,6 @@ class PlannerWidget : AppWidgetProvider() {
         )
         views.setOnClickPendingIntent(R.id.widget_add_task_btn, addPending)
 
-        // Тап на заголовок открывает выбранный день в планере
         val openDayPending = PendingIntent.getActivity(
             context, 205,
             Intent(context, MainActivity::class.java).apply {
@@ -217,6 +227,8 @@ class PlannerWidget : AppWidgetProvider() {
         )
         views.setOnClickPendingIntent(R.id.widget_title, openDayPending)
         views.setOnClickPendingIntent(R.id.widget_empty, openDayPending)
+        views.setOnClickPendingIntent(R.id.widget_body_click, openDayPending)
+        views.setOnClickPendingIntent(R.id.widget_root, openDayPending)
 
         val serviceIntent = Intent(context, WidgetService::class.java).apply {
             putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
