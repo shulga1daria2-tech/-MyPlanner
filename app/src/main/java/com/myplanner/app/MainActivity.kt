@@ -34,6 +34,8 @@ import androidx.core.content.ContextCompat
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import org.json.JSONArray
+import org.json.JSONObject
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -94,7 +96,28 @@ class MainActivity : AppCompatActivity() {
         }
         webView.addJavascriptInterface(AndroidBridge(this), "AndroidBridge")
 
+        handleLaunchIntent(intent)
         webView.loadUrl("file:///android_asset/index.html")
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        if (intent != null) {
+            handleLaunchIntent(intent)
+            webView.reload()
+        }
+    }
+
+    private fun handleLaunchIntent(intent: Intent) {
+        val openDate = intent.getStringExtra("open_date")
+        val openAdd = intent.getBooleanExtra("open_add", false)
+        if (openDate != null || openAdd) {
+            val prefs = getSharedPreferences("MyPlannerPrefs", Context.MODE_PRIVATE)
+            prefs.edit()
+                .putString("launch_date", openDate ?: "")
+                .putBoolean("launch_add", openAdd)
+                .apply()
+        }
     }
 
     private fun scheduleAutoBackup() {
@@ -157,6 +180,18 @@ class MainActivity : AppCompatActivity() {
         fun loadData(): String {
             val prefs = context.getSharedPreferences("MyPlannerPrefs", Context.MODE_PRIVATE)
             return prefs.getString("planner_data", "") ?: ""
+        }
+
+        @JavascriptInterface
+        fun consumeLaunchParams(): String {
+            val prefs = context.getSharedPreferences("MyPlannerPrefs", Context.MODE_PRIVATE)
+            val d = prefs.getString("launch_date", "") ?: ""
+            val add = prefs.getBoolean("launch_add", false)
+            prefs.edit().remove("launch_date").remove("launch_add").apply()
+            return JSONObject().apply {
+                put("date", d)
+                put("add", add)
+            }.toString()
         }
 
         @JavascriptInterface
@@ -250,9 +285,18 @@ class MainActivity : AppCompatActivity() {
 
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        val action = intent.action
+        val id = intent.getStringExtra("task_id") ?: "0"
+
+        if (action == "com.myplanner.app.ACTION_COMPLETE_ALARM") {
+            markTaskDoneFromNotification(context, id)
+            val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            manager.cancel(id.hashCode())
+            return
+        }
+
         val title = intent.getStringExtra("task_title") ?: "Задача начинается"
         val time = intent.getStringExtra("task_time") ?: ""
-        val id = intent.getStringExtra("task_id") ?: "0"
 
         val openIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -264,6 +308,17 @@ class AlarmReceiver : BroadcastReceiver() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        val doneIntent = Intent(context, AlarmReceiver::class.java).apply {
+            this.action = "com.myplanner.app.ACTION_COMPLETE_ALARM"
+            putExtra("task_id", id)
+        }
+        val donePending = PendingIntent.getBroadcast(
+            context,
+            (id + "_done").hashCode(),
+            doneIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
         val notification = NotificationCompat.Builder(context, "myplanner_tasks")
             .setSmallIcon(android.R.drawable.ic_popup_reminder)
             .setContentTitle("⏰ $time — Пора начинать!")
@@ -271,9 +326,35 @@ class AlarmReceiver : BroadcastReceiver() {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentIntent(contentIntent)
+            .addAction(android.R.drawable.checkbox_on_background, "✓ Выполнено", donePending)
             .build()
 
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         manager.notify(id.hashCode(), notification)
+    }
+
+    private fun markTaskDoneFromNotification(context: Context, taskId: String) {
+        try {
+            val prefs = context.getSharedPreferences("MyPlannerPrefs", Context.MODE_PRIVATE)
+            val raw = prefs.getString("planner_data", "") ?: return
+            if (raw.isEmpty()) return
+            val root = JSONObject(raw)
+            val toggled = root.optJSONArray("widgetToggled") ?: JSONArray()
+            toggled.put(JSONObject().apply {
+                put("id", taskId)
+                put("done", true)
+            })
+            root.put("widgetToggled", toggled)
+            prefs.edit().putString("planner_data", root.toString()).apply()
+
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = manager.getAppWidgetIds(ComponentName(context, PlannerWidget::class.java))
+            if (ids.isNotEmpty()) {
+                context.sendBroadcast(Intent(context, PlannerWidget::class.java).apply {
+                    action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+                    putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+                })
+            }
+        } catch (_: Exception) { }
     }
 }
