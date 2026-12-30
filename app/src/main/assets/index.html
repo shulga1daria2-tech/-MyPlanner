@@ -58,6 +58,7 @@
     transition: background-color var(--anim-speed) ease, color var(--anim-speed) ease;
     padding-bottom: 84px;
     overscroll-behavior-y: contain;
+    overflow-x: hidden;
   }
 
   @keyframes smoothFadeSlide {
@@ -65,6 +66,21 @@
     to { opacity: 1; transform: translateY(0); }
   }
   .smooth-enter { animation: smoothFadeSlide var(--anim-speed) cubic-bezier(0.22, 1, 0.36, 1); }
+
+  @keyframes slideFromRight {
+    from { opacity: 0.35; transform: translateX(48px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideFromLeft {
+    from { opacity: 0.35; transform: translateX(-48px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .slide-next { animation: slideFromRight var(--anim-speed) cubic-bezier(0.22, 1, 0.36, 1); }
+  .slide-prev { animation: slideFromLeft var(--anim-speed) cubic-bezier(0.22, 1, 0.36, 1); }
+
+  #calSwipeStage {
+    will-change: transform, opacity;
+  }
 
   input[type="checkbox"] {
     appearance: none; -webkit-appearance: none;
@@ -79,7 +95,6 @@
     content: ""; width: 7px; height: 7px; border-radius: 50%; background: #FFFDF9;
   }
 
-  /* Вертикальные коричневые ползунки настроек */
   input[type="range"].slider-dark {
     -webkit-appearance: none; appearance: none;
     width: 100%; height: 6px; border-radius: 6px;
@@ -134,6 +149,17 @@
   }
   .view-tab.active { background: var(--bg-card); color: var(--text-main); }
 
+  .sub-switcher {
+    display: flex; background: var(--bg-soft);
+    padding: 3px; border-radius: 12px; margin-bottom: 12px;
+  }
+  .sub-tab {
+    flex: 1; border: none; background: transparent; color: var(--text-muted);
+    padding: 6px 4px; border-radius: 9px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    transition: background var(--anim-speed) ease, color var(--anim-speed) ease;
+  }
+  .sub-tab.active { background: var(--bg-card); color: var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
   .date-nav { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 6px; }
   .date-nav-btn {
     background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main);
@@ -149,7 +175,6 @@
   .focus-card {
     margin: 4px 14px 8px; background: var(--bg-card); border: 1px solid var(--border-color);
     border-radius: var(--radius-lg); padding: 10px 14px; box-shadow: var(--shadow);
-    transition: all var(--anim-speed) ease;
   }
   .focus-top { display: flex; align-items: center; gap: 12px; }
   .progress-ring-wrap { position: relative; width: 44px; height: 44px; flex-shrink: 0; }
@@ -239,12 +264,8 @@
   }
   .drag-handle { padding: 2px 4px; opacity: 0.65; font-size: 0.95rem; cursor: grab; touch-action: none; user-select: none; }
 
-  /* Точки чек-листа на карточке задачи */
   .cl-dots-row { display: flex; gap: 4px; align-items: center; margin-top: 3px; padding-left: 23px; flex-wrap: wrap; }
-  .cl-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    border: 1.3px solid currentColor; opacity: 0.78;
-  }
+  .cl-dot { width: 7px; height: 7px; border-radius: 50%; border: 1.3px solid currentColor; opacity: 0.78; }
   .cl-dot.filled { background: currentColor; opacity: 0.9; }
 
   .untimed-section {
@@ -263,7 +284,6 @@
   }
   body.dark-theme .untimed-item { color: #D4CBBF; border-color: rgba(255, 255, 255, 0.14); }
 
-  /* НЕДЕЛЯ И МЕСЯЦ */
   .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 0 6px; }
   .week-col {
     background: var(--bg-card); border: 1px solid var(--border-color);
@@ -354,7 +374,6 @@
     border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow);
   }
 
-  /* Плашки дат во вкладке Теги */
   .tag-date-card {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 8px 11px; border-radius: 12px; background: var(--bg-soft);
@@ -362,10 +381,9 @@
   }
   .date-pill-badge {
     background: var(--bg-header); color: var(--text-header);
-    padding: 3px 9px; border-radius: 9px; font-size: 0.76rem; font-weight: 700; white-space: nowrap;
+    padding: 3px 9px; border-radius: 9px; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
   }
 
-  /* Модальные окна с плавным выездом */
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(25, 18, 12, 0.55);
     z-index: 60; display: flex; align-items: flex-end; justify-content: center;
@@ -389,7 +407,6 @@
   }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-  /* Круглые цвета + вариант "Без цвета" */
   .palette-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
   .color-dot {
     width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent;
@@ -437,10 +454,7 @@
   }
   .action-list-btn:last-child { border-bottom: none; }
   .action-list-btn.danger { color: var(--holiday-color); }
-
-  .tag-suggest-box {
-    display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px;
-  }
+  .tag-suggest-box { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
 
   .dialog-center-backdrop {
     position: fixed; inset: 0; background: rgba(25, 18, 12, 0.6);
@@ -487,81 +501,84 @@
 
 <div id="tab-calendar">
   <div class="date-nav">
-    <button class="date-nav-btn" onclick="haptic(1); shiftDate(-1)">‹</button>
+    <button class="date-nav-btn" onclick="haptic(1); shiftDate(-1, 'prev')">‹</button>
     <div style="text-align:center;flex:1;padding:0 6px;">
       <div class="current-date-label" id="currentDateLabel"></div>
     </div>
-    <button class="date-nav-btn" onclick="haptic(1); shiftDate(1)">›</button>
+    <button class="date-nav-btn" onclick="haptic(1); shiftDate(1, 'next')">›</button>
   </div>
 
-  <div class="focus-card" id="focusCard">
-    <div class="focus-top">
-      <div class="progress-ring-wrap">
-        <svg width="44" height="44" viewBox="0 0 50 50">
-          <circle cx="25" cy="25" r="20" fill="none" stroke="var(--border-color)" stroke-width="5" />
-          <circle id="progressCircle" cx="25" cy="25" r="20" fill="none" stroke="var(--sage)" stroke-width="5"
-                  stroke-dasharray="125.6" stroke-dashoffset="125.6" stroke-linecap="round" transform="rotate(-90 25 25)" />
-        </svg>
-        <div class="progress-ring-text" id="progressText">0%</div>
-      </div>
-      <div class="focus-input-wrap">
-        <div class="focus-label">
-          <span>Фокус дня</span>
-          <span id="doneCounterText">0 / 0</span>
+  <!-- Сцена с живым свайпом вслед за пальцем -->
+  <div id="calSwipeStage">
+    <div class="focus-card" id="focusCard">
+      <div class="focus-top">
+        <div class="progress-ring-wrap">
+          <svg width="44" height="44" viewBox="0 0 50 50">
+            <circle cx="25" cy="25" r="20" fill="none" stroke="var(--border-color)" stroke-width="5" />
+            <circle id="progressCircle" cx="25" cy="25" r="20" fill="none" stroke="var(--sage)" stroke-width="5"
+                    stroke-dasharray="125.6" stroke-dashoffset="125.6" stroke-linecap="round" transform="rotate(-90 25 25)" />
+          </svg>
+          <div class="progress-ring-text" id="progressText">0%</div>
         </div>
-        <input type="text" class="focus-input" id="dayFocusInput" placeholder="Главная цель на день..." onchange="saveDayFocus()">
+        <div class="focus-input-wrap">
+          <div class="focus-label">
+            <span>Фокус дня</span>
+            <span id="doneCounterText">0 / 0</span>
+          </div>
+          <input type="text" class="focus-input" id="dayFocusInput" placeholder="Главная цель на день..." onchange="saveDayFocus()">
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="day-toolbar" id="dayToolbar">
-    <button class="chip-btn hidden warn" id="unlockPastBtn" onclick="haptic(1); toggleUnlockPast()">Разблокировать день</button>
-    <button class="chip-btn" onclick="haptic(1); shiftDayTasks(15)">+15 мин</button>
-    <button class="chip-btn" onclick="haptic(1); shiftDayTasks(30)">+30 мин</button>
-    <button class="chip-btn" onclick="haptic(1); shiftDayTasks(60)">+1 ч</button>
-    <button class="chip-btn" onclick="haptic(1); carryOverUnfinished()">На завтра</button>
-    <button class="chip-btn" onclick="haptic(1); openDayTagModal()">
-      <svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-      Метка дня
-    </button>
-    <button class="chip-btn" onclick="haptic(1); changeZoom(12)">Масштаб +</button>
-    <button class="chip-btn" onclick="haptic(1); changeZoom(-12)">Масштаб −</button>
-  </div>
-
-  <div id="view-day">
-    <div class="timeline-container">
-      <div class="timeline-grid" id="timelineGrid"></div>
+    <div class="day-toolbar" id="dayToolbar">
+      <button class="chip-btn hidden warn" id="unlockPastBtn" onclick="haptic(1); toggleUnlockPast()">Разблокировать день</button>
+      <button class="chip-btn" onclick="haptic(1); shiftDayTasks(15)">+15 мин</button>
+      <button class="chip-btn" onclick="haptic(1); shiftDayTasks(30)">+30 мин</button>
+      <button class="chip-btn" onclick="haptic(1); shiftDayTasks(60)">+1 ч</button>
+      <button class="chip-btn" onclick="haptic(1); carryOverUnfinished()">На завтра</button>
+      <button class="chip-btn" onclick="haptic(1); openDayTagModal()">
+        <svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        Метка дня
+      </button>
+      <button class="chip-btn" onclick="haptic(1); changeZoom(12)">Масштаб +</button>
+      <button class="chip-btn" onclick="haptic(1); changeZoom(-12)">Масштаб −</button>
     </div>
-    <div class="untimed-section">
-      <div class="section-title">
-        <span>Без привязки ко времени</span>
-        <button class="btn-secondary" style="padding:4px 9px;" onclick="haptic(1); openTaskModal(null, true)">+ Добавить</button>
+
+    <div id="view-day">
+      <div class="timeline-container">
+        <div class="timeline-grid" id="timelineGrid"></div>
       </div>
-      <div id="untimedList"></div>
-    </div>
-  </div>
-
-  <div id="view-week" class="hidden">
-    <div class="week-grid" id="weekGrid"></div>
-  </div>
-
-  <div id="view-month" class="hidden">
-    <div class="month-weekdays">
-      <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div>
-      <div style="color:var(--weekend-color);">Сб</div><div style="color:var(--weekend-color);">Вс</div>
-    </div>
-    <div class="month-grid" id="monthGrid"></div>
-  </div>
-
-  <div class="selected-day-drawer hidden" id="selectedDayDrawer">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;">
-      <b id="drawerDateTitle" style="font-size:0.95rem;">Выбранный день</b>
-      <div style="display:flex;gap:6px;">
-        <button class="btn-secondary" style="padding:5px 9px;" onclick="haptic(1); openDayTagModal()">Метка и фон</button>
-        <button class="btn-secondary" style="padding:5px 9px;" onclick="haptic(1); switchCalView('day')">Шкала дня</button>
+      <div class="untimed-section">
+        <div class="section-title">
+          <span>Без привязки ко времени</span>
+          <button class="btn-secondary" style="padding:4px 9px;" onclick="haptic(1); openTaskModal(null, true)">+ Добавить</button>
+        </div>
+        <div id="untimedList"></div>
       </div>
     </div>
-    <div id="drawerTasksList"></div>
+
+    <div id="view-week" class="hidden">
+      <div class="week-grid" id="weekGrid"></div>
+    </div>
+
+    <div id="view-month" class="hidden">
+      <div class="month-weekdays">
+        <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div>
+        <div style="color:var(--weekend-color);">Сб</div><div style="color:var(--weekend-color);">Вс</div>
+      </div>
+      <div class="month-grid" id="monthGrid"></div>
+    </div>
+
+    <div class="selected-day-drawer hidden" id="selectedDayDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;">
+        <b id="drawerDateTitle" style="font-size:0.95rem;">Выбранный день</b>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-secondary" style="padding:5px 9px;" onclick="haptic(1); openDayTagModal()">Метка и фон</button>
+          <button class="btn-secondary" style="padding:5px 9px;" onclick="haptic(1); switchCalView('day')">Шкала дня</button>
+        </div>
+      </div>
+      <div id="drawerTasksList"></div>
+    </div>
   </div>
 </div>
 
@@ -574,7 +591,7 @@
   </div>
 </div>
 
-<!-- ВКЛАДКА 2: ПАПКИ И БЫСТРЫЕ ЗАМЕТКИ (С БЕЛОЙ ЗАКРАШЕННОЙ МОЛНИЕЙ) -->
+<!-- ВКЛАДКА 2: ПАПКИ И БЫСТРЫЕ ЗАМЕТКИ -->
 <div id="tab-folders" class="hidden">
   <div id="foldersListMain">
     <div class="card-box">
@@ -630,13 +647,43 @@
   </div>
 </div>
 
-<!-- ВКЛАДКА 4: ТЕГИ -->
+<!-- ВКЛАДКА 4: ТЕГИ, ДНИ РОЖДЕНИЯ И ПРАЗДНИКИ -->
 <div id="tab-tags" class="hidden">
   <div class="card-box">
-    <div class="section-title"><span>Теги и события года</span></div>
-    <div id="tagsFilterBar" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
-    <div id="taggedDaysList"></div>
-    <div id="taggedTasksList" style="margin-top:12px;"></div>
+    <div class="sub-switcher">
+      <button class="sub-tab active" data-sub="tags" onclick="haptic(1); switchTagSubTab('tags')">Теги</button>
+      <button class="sub-tab" data-sub="birthdays" onclick="haptic(1); switchTagSubTab('birthdays')">Дни рождения</button>
+      <button class="sub-tab" data-sub="holidays" onclick="haptic(1); switchTagSubTab('holidays')">Праздники</button>
+    </div>
+
+    <!-- Подвкладка 1: Теги -->
+    <div id="subtab-tags">
+      <div id="tagsFilterBar" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
+      <div id="taggedDaysList"></div>
+      <div id="taggedTasksList" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- Подвкладка 2: Ежегодные дни рождения -->
+    <div id="subtab-birthdays" class="hidden">
+      <div class="section-title">
+        <span>Ежегодные дни рождения</span>
+        <button class="btn-secondary" onclick="haptic(1); openBirthdayModal()">+ Добавить</button>
+      </div>
+      <div style="margin-bottom:12px;padding:8px 10px;background:var(--bg-soft);border-radius:12px;">
+        <div class="form-label">Общий цвет выделения дней рождения в календаре</div>
+        <div class="palette-grid" id="bdayGlobalPalette"></div>
+      </div>
+      <div id="birthdaysList"></div>
+    </div>
+
+    <!-- Подвкладка 3: Ежегодные памятные даты и праздники -->
+    <div id="subtab-holidays" class="hidden">
+      <div class="section-title">
+        <span>Памятные даты и праздники</span>
+        <button class="btn-secondary" onclick="haptic(1); openCustomHolidayModal()">+ Добавить</button>
+      </div>
+      <div id="customHolidaysList"></div>
+    </div>
   </div>
 </div>
 
@@ -792,7 +839,7 @@
   </div>
 </div>
 
-<!-- ЦИКЛИЧНОЕ РАСПИСАНИЕ (ОТ И ДО + ЦВЕТ + ИСКЛЮЧЕНИЕ ТЕГОВ) -->
+<!-- ЦИКЛИЧНОЕ РАСПИСАНИЕ -->
 <div class="modal-backdrop" id="cycleModal">
   <div class="modal-sheet">
     <div class="modal-title">
@@ -840,7 +887,7 @@
   </div>
 </div>
 
-<!-- РЕДАКТИРУЕМЫЙ БЫСТРЫЙ ШАБЛОН -->
+<!-- БЫСТРЫЙ ШАБЛОН -->
 <div class="modal-backdrop" id="presetModal">
   <div class="modal-sheet" style="padding-bottom:24px;">
     <div class="modal-title">
@@ -862,7 +909,7 @@
   </div>
 </div>
 
-<!-- МЕТКА (ТЕГ) И НАЗВАНИЕ ДНЯ -->
+<!-- МЕТКА И НАЗВАНИЕ ДНЯ -->
 <div class="modal-backdrop" id="dayTagModal">
   <div class="modal-sheet" style="padding-bottom:24px;">
     <div class="modal-title">
@@ -871,11 +918,11 @@
     </div>
     <div class="form-group">
       <label class="form-label">Название события дня</label>
-      <input type="text" class="form-input" id="dayNameInput" placeholder="День рождения Кати, Поездка...">
+      <input type="text" class="form-input" id="dayNameInput" placeholder="Поездка, Экзамен, Выставка...">
     </div>
     <div class="form-group">
-      <label class="form-label">Тег дня (для фильтра и исключения циклов)</label>
-      <input type="text" class="form-input" id="dayTagInput" placeholder="#деньрождения #отпуск" oninput="showTagSuggestions('dayTagInput','dayTagSuggest')">
+      <label class="form-label">Тег дня (только во вкладке Теги и для исключения циклов)</label>
+      <input type="text" class="form-input" id="dayTagInput" placeholder="#отпуск #важное" oninput="showTagSuggestions('dayTagInput','dayTagSuggest')">
       <div class="tag-suggest-box" id="dayTagSuggest"></div>
     </div>
     <div class="form-group">
@@ -894,7 +941,70 @@
   </div>
 </div>
 
-<!-- НАСТРОЙКИ (ВЕРТИКАЛЬНЫЕ КОРИЧНЕВЫЕ ПОЛЗУНКИ, БУДИЛЬНИКИ, АНИМАЦИЯ И ВИБРАЦИЯ) -->
+<!-- МОДАЛЬНОЕ ОКНО: ДЕНЬ РОЖДЕНИЯ (ЕЖЕГОДНЫЙ) -->
+<div class="modal-backdrop" id="birthdayModal">
+  <div class="modal-sheet" style="padding-bottom:24px;">
+    <div class="modal-title">
+      <span id="bdayModalTitle">День рождения</span>
+      <button class="btn-secondary" onclick="closeModal('birthdayModal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Чей день рождения</label>
+      <input type="text" class="form-input" id="bdayNameInput" placeholder="Мама, Аня, Коллега...">
+    </div>
+    <div class="row-2 form-group">
+      <div>
+        <label class="form-label">День и месяц</label>
+        <input type="date" class="form-input" id="bdayDateInput">
+      </div>
+      <div>
+        <label class="form-label">Год рождения (необязательно)</label>
+        <input type="number" min="1900" max="2100" class="form-input" id="bdayYearInput" placeholder="1998">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Свой цвет (или оставить общий)</label>
+      <div class="palette-grid" id="bdayItemPalette"></div>
+    </div>
+    <button class="btn-primary" onclick="haptic(2); saveBirthday()">Сохранить</button>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: ЕЖЕГОДНЫЙ ПРАЗДНИК / ПАМЯТНАЯ ДАТА -->
+<div class="modal-backdrop" id="customHolidayModal">
+  <div class="modal-sheet" style="padding-bottom:24px;">
+    <div class="modal-title">
+      <span id="cholModalTitle">Памятная дата или праздник</span>
+      <button class="btn-secondary" onclick="closeModal('customHolidayModal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Название</label>
+      <input type="text" class="form-input" id="cholNameInput" placeholder="День студента, Годовщина...">
+    </div>
+    <div class="row-2 form-group">
+      <div>
+        <label class="form-label">Дата начала</label>
+        <input type="date" class="form-input" id="cholStartInput">
+      </div>
+      <div>
+        <label class="form-label">Дата окончания (если несколько дней)</label>
+        <input type="date" class="form-input" id="cholEndInput">
+      </div>
+    </div>
+    <div class="form-group">
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;">
+        <input type="checkbox" id="cholIsDayOffCheck"> Считать выходным (не ставить цикличные шаблоны)
+      </label>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Цвет выделения</label>
+      <div class="palette-grid" id="cholPalette"></div>
+    </div>
+    <button class="btn-primary" onclick="haptic(2); saveCustomHoliday()">Сохранить</button>
+  </div>
+</div>
+
+<!-- НАСТРОЙКИ (ВИДЖЕТ ДО 30 sp) -->
 <div class="modal-backdrop" id="settingsModal">
   <div class="modal-sheet" style="padding-bottom:24px;">
     <div class="modal-title">
@@ -947,7 +1057,7 @@
 
     <div class="form-group">
       <label class="form-label">Размер шрифта виджета (<span id="widgetFontVal">15</span> sp)</label>
-      <input type="range" class="slider-light" min="11" max="22" step="1" id="setWidgetFontRange" oninput="document.getElementById('widgetFontVal').textContent=this.value">
+      <input type="range" class="slider-light" min="10" max="30" step="1" id="setWidgetFontRange" oninput="document.getElementById('widgetFontVal').textContent=this.value">
     </div>
 
     <div class="form-group">
@@ -1016,28 +1126,22 @@ const TASK_ICONS = {
   star: '<svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
 };
 
-const RU_HOLIDAY_RANGES = [
-  { start: '01-01', end: '01-08', name: 'Новогодние каникулы и Рождество' },
-  { start: '02-23', end: '02-23', name: 'День защитника Отечества' },
-  { start: '03-08', end: '03-08', name: 'Международный женский день' },
-  { start: '05-01', end: '05-01', name: 'Праздник Весны и Труда' },
-  { start: '05-09', end: '05-09', name: 'День Победы' },
-  { start: '06-12', end: '06-12', name: 'День России' },
-  { start: '11-04', end: '11-04', name: 'День народного единства' }
+const DEFAULT_CUSTOM_HOLIDAYS = [
+  { id: 'ch_ny', name: 'Новогодние каникулы и Рождество', startMmDd: '01-01', endMmDd: '01-08', isDayOff: true, color: '#D9A79C' },
+  { id: 'ch_23f', name: 'День защитника Отечества', startMmDd: '02-23', endMmDd: '02-23', isDayOff: true, color: '#D9A79C' },
+  { id: 'ch_8m', name: 'Международный женский день', startMmDd: '03-08', endMmDd: '03-08', isDayOff: true, color: '#D9A79C' },
+  { id: 'ch_1m', name: 'Праздник Весны и Труда', startMmDd: '05-01', endMmDd: '05-01', isDayOff: true, color: '#D9A79C' },
+  { id: 'ch_9m', name: 'День Победы', startMmDd: '05-09', endMmDd: '05-09', isDayOff: true, color: '#D9A79C' },
+  { id: 'ch_12j', name: 'День России', startMmDd: '06-12', endMmDd: '06-12', isDayOff: true, color: '#D9A79C' },
+  { id: 'ch_4n', name: 'День народного единства', startMmDd: '11-04', endMmDd: '11-04', isDayOff: true, color: '#D9A79C' }
 ];
-
-const RU_HOLIDAYS = {
-  '01-01': 'Новый год', '01-02': 'Новогодние каникулы', '01-03': 'Новогодние каникулы',
-  '01-04': 'Новогодние каникулы', '01-05': 'Новогодние каникулы', '01-06': 'Новогодние каникулы',
-  '01-07': 'Рождество Христово', '01-08': 'Новогодние каникулы',
-  '02-23': 'День защитника Отечества', '03-08': 'Международный женский день',
-  '05-01': 'Праздник Весны и Труда', '05-09': 'День Победы',
-  '06-12': 'День России', '11-04': 'День народного единства'
-};
 
 let state = {
   tasks: [], rules: [], cycles: [], exceptions: {}, dayMeta: {},
   quickNotes: [],
+  birthdays: [],
+  birthdayGlobalColor: '#D6BFC9',
+  customHolidays: null,
   folders: [{ id: 'f_default', name: 'Идеи и списки', color: '#C7D3B6', done: false }],
   presets: [{ id: 'p_dnd', title: 'Игра в ДнД', duration: 300, color: '#C3BFD9' }],
   settings: {
@@ -1053,11 +1157,14 @@ let state = {
 let currentDateStr = toISODate(new Date());
 let currentCalView = 'day';
 let currentMainTab = 'calendar';
+let currentTagSubTab = 'tags';
 let unlockedPastDates = {};
 let editingTaskId = null;
 let editingCycleId = null;
 let editingPresetId = null;
 let editingFolderId = null;
+let editingBdayId = null;
+let editingCholId = null;
 let actionTargetTaskId = null;
 let formIsDirty = false;
 let lastDurationMins = 60;
@@ -1070,6 +1177,8 @@ let selectedDayColor = VINTAGE_PALETTE[5];
 let selectedPresetColor = VINTAGE_PALETTE[9];
 let selectedFolderColor = VINTAGE_PALETTE[5];
 let selectedCycleColor = VINTAGE_PALETTE[0];
+let selectedBdayItemColor = 'none';
+let selectedCholColor = '#D9A79C';
 let selectedWidgetBg = '#FAF7F2';
 let activeTagFilter = null;
 
@@ -1122,8 +1231,34 @@ function darkenHex(hex, factor) {
 function isPastDate(dateStr) { return dateStr < toISODate(new Date()); }
 function isDateLocked(dateStr) { return isPastDate(dateStr) && !unlockedPastDates[dateStr]; }
 
+function formatAgeLabel(age) {
+  if (!age || age <= 0) return '';
+  const mod10 = age % 10, mod100 = age % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${age} год`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return `${age} года`;
+  return `${age} лет`;
+}
+
+function getSpecialEventsForDate(dateStr) {
+  const mmdd = dateStr.slice(5);
+  const year = Number(dateStr.slice(0, 4));
+  const bdays = (state.birthdays || []).filter(b => b.mmdd === mmdd).map(b => {
+    const age = b.birthYear ? (year - Number(b.birthYear)) : null;
+    const col = (b.color && b.color !== 'none') ? b.color : (state.birthdayGlobalColor || '#D6BFC9');
+    return { name: b.name, age, color: col };
+  });
+
+  const hols = (state.customHolidays || []).filter(h => {
+    const s = h.startMmDd, e = h.endMmDd || h.startMmDd;
+    return mmdd >= s && mmdd <= e;
+  });
+
+  return { bdays, hols };
+}
+
 function isOfficialHoliday(dateStr) {
-  if (RU_HOLIDAYS[dateStr.slice(5)]) return true;
+  const { hols } = getSpecialEventsForDate(dateStr);
+  if (hols.some(h => h.isDayOff)) return true;
   const m = state.dayMeta[dateStr];
   if (m && (m.isHoliday || (m.tag && m.tag.toLowerCase().includes('праздник')))) return true;
   return false;
@@ -1151,6 +1286,10 @@ function loadAppState() {
         });
       }
     } catch (e) {}
+  }
+
+  if (!Array.isArray(state.customHolidays)) {
+    state.customHolidays = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_HOLIDAYS));
   }
 
   if (state.uiMemory && state.uiMemory.date) {
@@ -1257,7 +1396,6 @@ function getTasksForDate(dateStr) {
     state.cycles.forEach(cyc => {
       if (!cyc.anchorDate || dateStr < cyc.anchorDate) return;
       if (cyc.endDate && dateStr > cyc.endDate) return;
-      // Проверка тегов-исключений цикла (например, #отпуск)
       if (dayTagLow && cyc.excludeTags && cyc.excludeTags.length) {
         const hit = cyc.excludeTags.some(exTag => dayTagLow.includes(exTag.toLowerCase().replace(/^#/, '')));
         if (hit) return;
@@ -1291,23 +1429,18 @@ function materializeTask(task) {
   return copy;
 }
 
-/* УМНЫЙ ПОИСК СЛЕДУЮЩЕГО СВОБОДНОГО ВРЕМЕНИ НА ДЕНЬ */
 function suggestNextFreeStartTime(dateStr) {
   const startDay = Number(state.settings.startHour) * 60;
   const endDay = Number(state.settings.endHour) * 60;
   const tasks = getTasksForDate(dateStr).filter(t => !t.untimed && t.start && t.end);
   if (!tasks.length) return minToTime(startDay + 60);
 
-  // Собираем занятые интервалы (учитывая подзадачи внутри родителей)
   const intervals = [];
   tasks.forEach(t => {
     if (!t.parentId) {
       const children = tasks.filter(c => c.parentId === t.id || (t.sourceVirtId && c.parentId === t.sourceVirtId));
-      if (!children.length) {
-        intervals.push([timeToMin(t.start), timeToMin(t.end)]);
-      } else {
-        children.forEach(c => intervals.push([timeToMin(c.start), timeToMin(c.end)]));
-      }
+      if (!children.length) intervals.push([timeToMin(t.start), timeToMin(t.end)]);
+      else children.forEach(c => intervals.push([timeToMin(c.start), timeToMin(c.end)]));
     }
   });
   intervals.sort((a, b) => a[0] - b[0]);
@@ -1339,13 +1472,24 @@ function renderHeaderAndProgress() {
   const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
   const dows = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
-  const holidayName = RU_HOLIDAYS[currentDateStr.slice(5)];
   const meta = state.dayMeta[currentDateStr];
+  const { bdays, hols } = getSpecialEventsForDate(currentDateStr);
 
+  // В шапке календаря показываем только названия (без #тегов)
   let badges = '';
-  if (holidayName) badges += `<span class="day-badge" style="background:var(--holiday-bg);color:var(--holiday-color);">${holidayName}</span>`;
-  if (meta && meta.name) badges += `<span class="day-badge" style="background:${meta.color && meta.color !== 'none' ? getThemeColor(meta.color) : 'var(--bg-soft)'};">${meta.name}</span>`;
-  if (meta && meta.tag) badges += `<span class="day-badge" style="background:var(--bg-soft);color:var(--accent);">${meta.tag}</span>`;
+  hols.forEach(h => {
+    const bg = h.isDayOff ? 'var(--holiday-bg)' : (h.color && h.color !== 'none' ? getThemeColor(h.color) : 'var(--bg-soft)');
+    const fg = h.isDayOff ? 'var(--holiday-color)' : 'inherit';
+    badges += `<span class="day-badge" style="background:${bg};color:${fg};">${h.name}</span>`;
+  });
+  bdays.forEach(b => {
+    const ageStr = b.age ? ` (${formatAgeLabel(b.age)})` : '';
+    const bg = b.color && b.color !== 'none' ? getThemeColor(b.color) : 'var(--bg-soft)';
+    badges += `<span class="day-badge" style="background:${bg};border:1px solid var(--accent);">ДР: ${b.name}${ageStr}</span>`;
+  });
+  if (meta && meta.name) {
+    badges += `<span class="day-badge" style="background:${meta.color && meta.color !== 'none' ? getThemeColor(meta.color) : 'var(--bg-soft)'};">${meta.name}</span>`;
+  }
 
   const titleTxt = currentCalView === 'month'
     ? `${monthNames[d.getMonth()]} ${d.getFullYear()}`
@@ -1526,7 +1670,6 @@ function startDragTask(e, taskId) {
   window.addEventListener('pointerup', onUp);
 }
 
-/* НЕДЕЛЯ И МЕСЯЦ: ПОДЗАДАЧИ НЕ ПЕРЕКРЫВАЮТ ЗАГОЛОВОК РОДИТЕЛЯ + ЗАДАЧИ БЕЗ ВРЕМЕНИ */
 function bindDayCellInteraction(el, dStr) {
   let pressTimer = null, longPressed = false;
   el.onpointerdown = () => {
@@ -1595,15 +1738,25 @@ function renderWeekView() {
     const holiday = isOfficialHoliday(dStr);
     const isWeekend = (d.getDay() === 0 || d.getDay() === 6);
     const meta = state.dayMeta[dStr];
+    const { bdays, hols } = getSpecialEventsForDate(dStr);
 
     const col = document.createElement('div');
     col.className = 'week-col' + (dStr === currentDateStr ? ' selected-day' : '') +
       (multiSelectedDates.has(dStr) ? ' multi-selected' : '') + (holiday ? ' is-holiday' : '');
     if (meta && meta.color && meta.color !== 'none') col.style.backgroundColor = getThemeColor(meta.color, 0.45);
+    else if (hols.length && hols[0].color && hols[0].color !== 'none') col.style.backgroundColor = getThemeColor(hols[0].color, 0.52);
+    if (bdays.length) col.style.boxShadow = `inset 0 0 0 1.8px ${getThemeColor(bdays[0].color)}`;
     bindDayCellInteraction(col, dStr);
 
     const headCls = holiday ? 'holiday-text' : (isWeekend ? 'weekend-text' : '');
     col.innerHTML = `<div class="week-col-head ${headCls}">${names[i]}<br>${d.getDate()}</div>`;
+
+    bdays.forEach(b => {
+      const bChip = document.createElement('div');
+      bChip.style.cssText = `font-size:0.56rem;font-weight:700;padding:1px 3px;margin:2px 2px 0;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:${getThemeColor(b.color)};`;
+      bChip.textContent = `ДР: ${b.name}`;
+      col.appendChild(bChip);
+    });
 
     const allDay = getTasksForDate(dStr);
     const untimed = allDay.filter(t => t.untimed || !t.start);
@@ -1625,15 +1778,13 @@ function renderWeekView() {
       let topPct = ((s - startMin) / totalSpan) * 100;
       let hPct = Math.max(6, ((e - s) / totalSpan) * 100);
 
-      // Если это подзадача — сдвигаем её ниже верхней строки родителя, чтобы не перекрывать название
       if (t.parentId) {
         const parent = timed.find(p => p.id === t.parentId || p.sourceVirtId === t.parentId);
         if (parent) {
           const pTop = ((Math.max(startMin, timeToMin(parent.start)) - startMin) / totalSpan) * 100;
           if (topPct < pTop + 5.5) {
             const shift = (pTop + 5.5) - topPct;
-            topPct += shift;
-            hPct = Math.max(3.5, hPct - shift);
+            topPct += shift; hPct = Math.max(3.5, hPct - shift);
           }
         }
       }
@@ -1671,20 +1822,30 @@ function renderMonthView() {
     const holiday = isOfficialHoliday(dStr);
     const isWeekend = (d.getDay() === 0 || d.getDay() === 6);
     const meta = state.dayMeta[dStr];
+    const { bdays, hols } = getSpecialEventsForDate(dStr);
 
     const cell = document.createElement('div');
     cell.className = 'month-cell' + (dStr === currentDateStr ? ' selected-day' : '') +
       (multiSelectedDates.has(dStr) ? ' multi-selected' : '') +
       (d.getMonth() !== month ? ' other-month' : '') + (holiday ? ' is-holiday' : '');
     if (meta && meta.color && meta.color !== 'none') cell.style.backgroundColor = getThemeColor(meta.color, 0.45);
+    else if (hols.length && hols[0].color && hols[0].color !== 'none') cell.style.backgroundColor = getThemeColor(hols[0].color, 0.52);
+    if (bdays.length) cell.style.boxShadow = `inset 0 0 0 1.8px ${getThemeColor(bdays[0].color)}`;
     bindDayCellInteraction(cell, dStr);
 
     const numCls = holiday ? 'holiday-text' : (isWeekend ? 'weekend-text' : '');
     cell.innerHTML = `<div class="month-day-num ${numCls}"><span>${d.getDate()}</span></div>`;
 
+    if (bdays.length) {
+      const bBar = document.createElement('div');
+      bBar.style.cssText = `font-size:0.5rem;font-weight:700;padding:0 3px;margin:0 2px 1px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:${getThemeColor(bdays[0].color)};`;
+      bBar.textContent = `ДР: ${bdays[0].name}`;
+      cell.appendChild(bBar);
+    }
+
     const allDay = getTasksForDate(dStr);
     const untimed = allDay.filter(t => t.untimed || !t.start);
-    if (untimed.length) {
+    if (untimed.length && !bdays.length) {
       const uBar = document.createElement('div');
       uBar.className = untimed[0].done ? 'task-done-strike' : '';
       uBar.style.cssText = `font-size:0.52rem;font-weight:700;padding:0 3px;margin:0 2px 1px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:${untimed[0].color && untimed[0].color !== 'none' ? getThemeColor(untimed[0].color) : 'var(--bg-soft)'};`;
@@ -1708,8 +1869,7 @@ function renderMonthView() {
           const pTop = ((Math.max(startMin, timeToMin(parent.start)) - startMin) / totalSpan) * 100;
           if (topPct < pTop + 17) {
             const shift = (pTop + 17) - topPct;
-            topPct += shift;
-            hPct = Math.max(7, hPct - shift);
+            topPct += shift; hPct = Math.max(7, hPct - shift);
           }
         }
       }
@@ -1732,15 +1892,25 @@ function renderSelectedDayDrawer() {
   const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   document.getElementById('drawerDateTitle').textContent = `${d.getDate()} ${months[d.getMonth()]}`;
 
+  const { bdays, hols } = getSpecialEventsForDate(currentDateStr);
+  let specialHtml = '';
+  hols.forEach(h => {
+    specialHtml += `<div class="tag-date-card" style="background:${h.color && h.color !== 'none' ? getThemeColor(h.color) : 'var(--bg-soft)'}"><b>${h.name}</b><span style="font-size:0.75rem;">${h.isDayOff ? 'Выходной' : 'Памятная дата'}</span></div>`;
+  });
+  bdays.forEach(b => {
+    const ageStr = b.age ? ` (${formatAgeLabel(b.age)})` : '';
+    specialHtml += `<div class="tag-date-card" style="background:${getThemeColor(b.color)};border:1.5px solid var(--accent);"><b>День рождения: ${b.name}${ageStr}</b></div>`;
+  });
+
   const tasks = getTasksForDate(currentDateStr).sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
   const wrap = document.getElementById('drawerTasksList');
-  if (!tasks.length) {
+  if (!tasks.length && !specialHtml) {
     wrap.innerHTML = '<div style="font-size:0.82rem;color:var(--text-muted);padding:6px 0;">На этот день задач нет. Нажмите + чтобы добавить.</div>';
     return;
   }
 
   const topLevel = tasks.filter(t => !t.parentId);
-  wrap.innerHTML = topLevel.map(t => {
+  wrap.innerHTML = specialHtml + topLevel.map(t => {
     const isNoColor = (!t.color || t.color === 'none');
     const children = tasks.filter(c => c.parentId === t.id || (t.sourceVirtId && c.parentId === t.sourceVirtId));
     if (children.length) {
@@ -1860,7 +2030,6 @@ function applyQuickDuration(mins) {
   markDirty();
 }
 
-/* ПАЛИТРА С ВАРИАНТОМ "БЕЗ ЦВЕТА" (∅) */
 function buildPalette(containerId, currentVal, onSelect, customList = null) {
   const wrap = document.getElementById(containerId);
   wrap.innerHTML = '';
@@ -1888,7 +2057,6 @@ function buildPalette(containerId, currentVal, onSelect, customList = null) {
   });
 }
 
-/* АВТОПОДСТАНОВКА ТЕГОВ ПРИ ВВОДЕ */
 function getAllKnownTags() {
   const set = new Set(['#праздник', '#отпуск', '#работа', '#учеба']);
   state.tasks.forEach(t => (t.tags || []).forEach(tg => set.add(tg.startsWith('#') ? tg : '#' + tg)));
@@ -2086,7 +2254,6 @@ function deleteCurrentTask() {
   formIsDirty = false; saveAppState(); closeModal('taskModal'); renderAll();
 }
 
-/* ПАПКИ: ПЕРЕТАСКИВАНИЕ, ВЫЧЕРКИВАНИЕ, НАСТРОЙКИ, ПОЛНЫЙ ТЕКСТ ВНУТРИ */
 function addQuickNoteInline() {
   const inp = document.getElementById('quickNoteInlineInput');
   if (!inp.value.trim()) return;
@@ -2097,7 +2264,6 @@ function toggleQuickNote(id) {
   const n = state.quickNotes.find(x => x.id === id);
   if (n) { n.done = !n.done; saveAppState(); renderFolders(); }
 }
-
 function openFolderSettingsModal(fid = null) {
   editingFolderId = fid;
   if (fid) {
@@ -2115,7 +2281,6 @@ function openFolderSettingsModal(fid = null) {
   buildPalette('folderColorPalette', selectedFolderColor, c => { selectedFolderColor = c; });
   document.getElementById('folderSettingsModal').classList.add('open');
 }
-
 function saveFolderSettings() {
   const name = document.getElementById('folderNameInput').value.trim();
   if (!name) return;
@@ -2127,7 +2292,6 @@ function saveFolderSettings() {
   }
   saveAppState(); closeModal('folderSettingsModal'); renderFolders();
 }
-
 function confirmDeleteFolder() {
   showCustomConfirm('Удалить папку?', 'Папка и все заметки внутри неё будут удалены.', () => {
     state.tasks = state.tasks.filter(t => t.folderId !== editingFolderId);
@@ -2135,20 +2299,16 @@ function confirmDeleteFolder() {
     saveAppState(); closeModal('folderSettingsModal'); closeFolderDetail();
   });
 }
-
 function toggleFolderDone(fid) {
   const f = state.folders.find(x => x.id === fid);
   if (f) { f.done = !f.done; saveAppState(); renderFolders(); }
 }
-
-let draggedFolderIdx = null;
 function moveFolderOrder(fromIdx, toIdx) {
   if (fromIdx === toIdx || toIdx < 0 || toIdx >= state.folders.length) return;
   const [item] = state.folders.splice(fromIdx, 1);
   state.folders.splice(toIdx, 0, item);
   saveAppState(); renderFolders();
 }
-
 function renderFolders() {
   const qnSorted = [...(state.quickNotes || [])].sort((a, b) => Number(a.done) - Number(b.done));
   document.getElementById('quickNotesList').innerHTML = qnSorted.map(n => `
@@ -2188,12 +2348,12 @@ function renderFolders() {
             <b class="task-title-text">${f.name}</b>
             <span style="font-size:0.75rem;color:var(--text-muted);">(${activeItems.length})</span>
           </div>
-          <button class="task-action-btn" title="Вверх" onclick="haptic(1); moveFolderOrder(${realIdx}, ${realIdx - 1})">↑</button>
-          <button class="task-action-btn" title="Вниз" onclick="haptic(1); moveFolderOrder(${realIdx}, ${realIdx + 1})">↓</button>
-          <button class="task-action-btn" title="Открыть папку" onclick="haptic(1); openFolderDetail('${f.id}')">
+          <button class="task-action-btn" onclick="haptic(1); moveFolderOrder(${realIdx}, ${realIdx - 1})">↑</button>
+          <button class="task-action-btn" onclick="haptic(1); moveFolderOrder(${realIdx}, ${realIdx + 1})">↓</button>
+          <button class="task-action-btn" onclick="haptic(1); openFolderDetail('${f.id}')">
             <svg class="svg-ic" style="width:17px;height:17px;" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M2 10h20"/></svg>
           </button>
-          <button class="task-action-btn" title="Настройки папки" onclick="haptic(1); openFolderSettingsModal('${f.id}')">✎</button>
+          <button class="task-action-btn" onclick="haptic(1); openFolderSettingsModal('${f.id}')">✎</button>
           <button class="btn-secondary" style="padding:3px 8px;" onclick="haptic(1); openTaskModal(null, true, '${f.id}')">+</button>
         </div>
         ${isOpen ? `<div style="margin-top:8px;">${itemsHtml || '<span style="font-size:0.76rem;color:var(--text-muted);">Нет активных дел</span>'}</div>` : ''}
@@ -2203,7 +2363,6 @@ function renderFolders() {
 
   if (openedFolderId) renderFolderDetail();
 }
-
 function toggleFolderTaskDone(id) {
   const t = state.tasks.find(x => x.id === id);
   if (t) { t.done = !t.done; saveAppState(); renderFolders(); }
@@ -2221,7 +2380,6 @@ function moveFolderTaskOrder(taskId, delta) {
   state.tasks.splice(targetGlobalIdx, 0, moved);
   saveAppState(); renderFolderDetail();
 }
-
 function openFolderDetail(fid) {
   openedFolderId = fid;
   document.getElementById('foldersListMain').classList.add('hidden');
@@ -2258,8 +2416,6 @@ function renderFolderDetail() {
     `;
   }).join('') || '<div style="font-size:0.8rem;color:var(--text-muted);">В этой папке пока пусто</div>';
 }
-
-/* ЦИКЛЫ И РЕДАКТИРУЕМЫЕ БЫСТРЫЕ ШАБЛОНЫ */
 let tempCycleItems = [];
 function openCycleModal(cycId = null) {
   editingCycleId = cycId;
@@ -2288,7 +2444,6 @@ function openCycleModal(cycId = null) {
   renderCycleEditor();
   document.getElementById('cycleModal').classList.add('open');
 }
-
 function renderCycleEditor() {
   const wCount = Number(document.getElementById('cycleWeeksCount').value);
   const dows = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], dowNums = [1, 2, 3, 4, 5, 6, 0];
@@ -2315,7 +2470,6 @@ function renderCycleEditor() {
   }
   document.getElementById('cycleItemsEditor').innerHTML = html;
 }
-
 function addCycleItem(w) {
   const title = document.getElementById(`cyTitle_${w}`).value.trim(); if (!title) return;
   tempCycleItems.push({
@@ -2329,7 +2483,6 @@ function addCycleItem(w) {
   });
   renderCycleEditor();
 }
-
 function saveCycleSchedule() {
   const obj = {
     id: editingCycleId || ('cyc_' + Date.now()),
@@ -2347,7 +2500,6 @@ function saveCycleSchedule() {
   } else state.cycles.push(obj);
   saveAppState(); closeModal('cycleModal'); renderAll();
 }
-
 function openPresetModal(pid = null) {
   editingPresetId = pid;
   if (pid) {
@@ -2374,7 +2526,6 @@ function savePreset() {
   } else state.presets.push(obj);
   saveAppState(); closeModal('presetModal'); renderTemplates();
 }
-
 function renderTemplates() {
   document.getElementById('cyclesList').innerHTML = state.cycles.map((c, i) => `
     <div class="untimed-item" style="background:${c.color && c.color !== 'none' ? getThemeColor(c.color) : 'var(--bg-soft)'};">
@@ -2393,27 +2544,96 @@ function renderTemplates() {
   `).join('');
 }
 
-/* ВКЛАДКА ТЕГИ: КРАСИВЫЕ ПЛАШКИ ДАТ (ДЕНЬ МЕСЯЦ ГОД И ДИАПАЗОНЫ) */
+function switchTagSubTab(sub) {
+  currentTagSubTab = sub;
+  document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+  ['tags', 'birthdays', 'holidays'].forEach(k => document.getElementById('subtab-' + k).classList.toggle('hidden', k !== sub));
+  renderTagsTab();
+}
 function formatPrettyDate(isoStr, includeYear = true) {
   const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   const parts = isoStr.split('-').map(Number);
-  if (parts.length === 3) {
-    return `${parts[2]} ${months[parts[1] - 1]}${includeYear ? ' ' + parts[0] : ''}`;
-  }
+  if (parts.length === 3) return `${parts[2]} ${months[parts[1] - 1]}${includeYear ? ' ' + parts[0] : ''}`;
   return `${parts[1]} ${months[parts[0] - 1]}`;
 }
-
+function openBirthdayModal(bid = null) {
+  editingBdayId = bid;
+  if (bid) {
+    const b = state.birthdays.find(x => x.id === bid);
+    document.getElementById('bdayModalTitle').textContent = 'Редактировать день рождения';
+    document.getElementById('bdayNameInput').value = b.name;
+    document.getElementById('bdayDateInput').value = `2026-${b.mmdd}`;
+    document.getElementById('bdayYearInput').value = b.birthYear || '';
+    selectedBdayItemColor = b.color || 'none';
+  } else {
+    document.getElementById('bdayModalTitle').textContent = 'Новый день рождения';
+    document.getElementById('bdayNameInput').value = '';
+    document.getElementById('bdayDateInput').value = currentDateStr;
+    document.getElementById('bdayYearInput').value = '';
+    selectedBdayItemColor = 'none';
+  }
+  buildPalette('bdayItemPalette', selectedBdayItemColor, c => { selectedBdayItemColor = c; });
+  document.getElementById('birthdayModal').classList.add('open');
+}
+function saveBirthday() {
+  const name = document.getElementById('bdayNameInput').value.trim();
+  const dVal = document.getElementById('bdayDateInput').value;
+  if (!name || !dVal) return;
+  const obj = {
+    id: editingBdayId || ('bd_' + Date.now()),
+    name, mmdd: dVal.slice(5),
+    birthYear: document.getElementById('bdayYearInput').value.trim() || null,
+    color: selectedBdayItemColor
+  };
+  if (editingBdayId) {
+    const idx = state.birthdays.findIndex(x => x.id === editingBdayId);
+    if (idx !== -1) state.birthdays[idx] = obj;
+  } else state.birthdays.push(obj);
+  saveAppState(); closeModal('birthdayModal'); renderAll();
+}
+function openCustomHolidayModal(cid = null) {
+  editingCholId = cid;
+  if (cid) {
+    const h = state.customHolidays.find(x => x.id === cid);
+    document.getElementById('cholModalTitle').textContent = 'Редактировать дату';
+    document.getElementById('cholNameInput').value = h.name;
+    document.getElementById('cholStartInput').value = `2026-${h.startMmDd}`;
+    document.getElementById('cholEndInput').value = h.endMmDd ? `2026-${h.endMmDd}` : '';
+    document.getElementById('cholIsDayOffCheck').checked = !!h.isDayOff;
+    selectedCholColor = h.color || '#D9A79C';
+  } else {
+    document.getElementById('cholModalTitle').textContent = 'Новая памятная дата';
+    document.getElementById('cholNameInput').value = '';
+    document.getElementById('cholStartInput').value = currentDateStr;
+    document.getElementById('cholEndInput').value = '';
+    document.getElementById('cholIsDayOffCheck').checked = false;
+    selectedCholColor = '#E8CFA6';
+  }
+  buildPalette('cholPalette', selectedCholColor, c => { selectedCholColor = c; });
+  document.getElementById('customHolidayModal').classList.add('open');
+}
+function saveCustomHoliday() {
+  const name = document.getElementById('cholNameInput').value.trim();
+  const sVal = document.getElementById('cholStartInput').value;
+  const eVal = document.getElementById('cholEndInput').value;
+  if (!name || !sVal) return;
+  const obj = {
+    id: editingCholId || ('ch_' + Date.now()),
+    name, startMmDd: sVal.slice(5), endMmDd: eVal ? eVal.slice(5) : sVal.slice(5),
+    isDayOff: document.getElementById('cholIsDayOffCheck').checked,
+    color: selectedCholColor
+  };
+  if (editingCholId) {
+    const idx = state.customHolidays.findIndex(x => x.id === editingCholId);
+    if (idx !== -1) state.customHolidays[idx] = obj;
+  } else state.customHolidays.push(obj);
+  saveAppState(); closeModal('customHolidayModal'); renderAll();
+}
 function renderTagsTab() {
   const allTags = getAllKnownTags();
   document.getElementById('tagsFilterBar').innerHTML = allTags.map(tag => `<button class="chip-btn" style="${activeTagFilter === tag ? 'background:var(--accent);color:#fff;' : ''}" onclick="haptic(1); activeTagFilter='${activeTagFilter === tag ? '' : tag}';renderTagsTab()">${tag}</button>`).join('');
 
-  let daysHtml = '<div class="section-title"><span>События года и отмеченные дни</span></div>';
-  RU_HOLIDAY_RANGES.forEach(r => {
-    if (!activeTagFilter || activeTagFilter === '#праздник') {
-      const label = r.start === r.end ? formatPrettyDate(r.start, false) : `${formatPrettyDate(r.start, false)} – ${formatPrettyDate(r.end, false)}`;
-      daysHtml += `<div class="tag-date-card"><span class="date-pill-badge">${label}</span><span style="flex:1;font-weight:600;">${r.name}</span><span style="font-size:0.75rem;color:var(--accent);">#праздник</span></div>`;
-    }
-  });
+  let daysHtml = '';
   Object.entries(state.dayMeta).forEach(([dStr, m]) => {
     const tagNorm = m.tag ? (m.tag.startsWith('#') ? m.tag : '#' + m.tag) : '';
     if ((m.name || tagNorm) && (!activeTagFilter || activeTagFilter === tagNorm)) {
@@ -2429,17 +2649,50 @@ function renderTagsTab() {
       <span class="task-title-text">${t.title}</span>
     </div>
   `).join('');
+
+  buildPalette('bdayGlobalPalette', state.birthdayGlobalColor || '#D6BFC9', c => {
+    state.birthdayGlobalColor = c; saveAppState(); renderAll();
+  });
+
+  const curYear = Number(currentDateStr.slice(0, 4));
+  const sortedBdays = [...(state.birthdays || [])].sort((a, b) => a.mmdd.localeCompare(b.mmdd));
+  document.getElementById('birthdaysList').innerHTML = sortedBdays.map((b, i) => {
+    const age = b.birthYear ? (curYear - Number(b.birthYear)) : null;
+    const ageBadge = age ? `<span style="font-size:0.75rem;color:var(--accent);font-weight:700;">${formatAgeLabel(age)}</span>` : '';
+    const col = (b.color && b.color !== 'none') ? b.color : state.birthdayGlobalColor;
+    return `
+      <div class="tag-date-card" style="background:${col && col !== 'none' ? getThemeColor(col, 0.35) : 'var(--bg-soft)'};">
+        <span class="date-pill-badge">${formatPrettyDate(b.mmdd, false)}</span>
+        <span style="flex:1;font-weight:700;" onclick="haptic(1); openBirthdayModal('${b.id}')">${b.name} ${ageBadge}</span>
+        <button class="task-action-btn" onclick="haptic(1); openBirthdayModal('${b.id}')">✎</button>
+        <button class="task-action-btn" onclick="showCustomConfirm('Удалить день рождения?','',()=>{state.birthdays.splice(${i},1);saveAppState();renderAll();})">✕</button>
+      </div>
+    `;
+  }).join('') || '<div style="font-size:0.8rem;color:var(--text-muted);">Пока нет дней рождения</div>';
+
+  const sortedHols = [...(state.customHolidays || [])].sort((a, b) => a.startMmDd.localeCompare(b.startMmDd));
+  document.getElementById('customHolidaysList').innerHTML = sortedHols.map((h, i) => {
+    const dateLabel = (!h.endMmDd || h.startMmDd === h.endMmDd)
+      ? formatPrettyDate(h.startMmDd, false)
+      : `${formatPrettyDate(h.startMmDd, false)} – ${formatPrettyDate(h.endMmDd, false)}`;
+    return `
+      <div class="tag-date-card" style="background:${h.color && h.color !== 'none' ? getThemeColor(h.color, 0.35) : 'var(--bg-soft)'};">
+        <span class="date-pill-badge">${dateLabel}</span>
+        <div style="flex:1;" onclick="haptic(1); openCustomHolidayModal('${h.id}')">
+          <div style="font-weight:700;">${h.name}</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">${h.isDayOff ? 'Выходной (шаблоны отключены)' : 'Рабочий / учебный день'}</div>
+        </div>
+        <button class="task-action-btn" onclick="haptic(1); openCustomHolidayModal('${h.id}')">✎</button>
+        <button class="task-action-btn" onclick="showCustomConfirm('Удалить дату?','',()=>{state.customHolidays.splice(${i},1);saveAppState();renderAll();})">✕</button>
+      </div>
+    `;
+  }).join('');
 }
 
-/* НАВИГАЦИЯ, СВАЙПЫ, ТЕМА И ВЕРТИКАЛЬНЫЕ ПОЛЗУНКИ НАСТРОЕК */
 function switchCalView(v) {
   currentCalView = v;
   document.querySelectorAll('.view-tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
-  ['day', 'week', 'month'].forEach(k => {
-    const el = document.getElementById('view-' + k);
-    el.classList.toggle('hidden', k !== v);
-    if (k === v) { el.classList.remove('smooth-enter'); void el.offsetWidth; el.classList.add('smooth-enter'); }
-  });
+  ['day', 'week', 'month'].forEach(k => document.getElementById('view-' + k).classList.toggle('hidden', k !== v));
   saveAppState(); renderAll();
 }
 function switchMainTab(tab, btn) {
@@ -2454,13 +2707,20 @@ function switchMainTab(tab, btn) {
   if (btn) btn.classList.add('active');
   saveAppState(); renderAll();
 }
-function shiftDate(step) {
+function shiftDate(step, dir = null) {
   const d = parseISODate(currentDateStr);
   if (currentCalView === 'day') d.setDate(d.getDate() + step);
   if (currentCalView === 'week') d.setDate(d.getDate() + step * 7);
   if (currentCalView === 'month') d.setMonth(d.getMonth() + step);
   currentDateStr = toISODate(d);
   saveAppState(); renderAll();
+
+  if (dir) {
+    const stage = document.getElementById('calSwipeStage');
+    stage.classList.remove('slide-next', 'slide-prev');
+    void stage.offsetWidth;
+    stage.classList.add(dir === 'next' ? 'slide-next' : 'slide-prev');
+  }
 }
 function goToday() {
   currentDateStr = toISODate(new Date());
@@ -2468,13 +2728,52 @@ function goToday() {
   else { saveAppState(); renderAll(); }
 }
 
-let touchStartX = 0;
-document.getElementById('tab-calendar').addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-document.getElementById('tab-calendar').addEventListener('touchend', e => {
-  if (currentCalView === 'day') return;
-  const dx = e.changedTouches[0].screenX - touchStartX;
-  if (Math.abs(dx) > 65) { haptic(1); shiftDate(dx < 0 ? 1 : -1); }
-}, { passive: true });
+(function setupLiveCalendarSwipe() {
+  const stage = document.getElementById('calSwipeStage');
+  let startX = 0, startY = 0, dx = 0, tracking = false, horizontalLock = false;
+
+  stage.addEventListener('touchstart', e => {
+    if (e.target.closest('.drag-handle') || e.target.closest('.day-toolbar')) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    dx = 0; tracking = true; horizontalLock = false;
+    stage.style.transition = 'none';
+  }, { passive: true });
+
+  stage.addEventListener('touchmove', e => {
+    if (!tracking) return;
+    const curX = e.touches[0].clientX;
+    const curY = e.touches[0].clientY;
+    const diffX = curX - startX;
+    const diffY = curY - startY;
+
+    if (!horizontalLock) {
+      if (Math.abs(diffX) > 14 && Math.abs(diffX) > Math.abs(diffY) * 1.3) {
+        horizontalLock = true;
+      } else if (Math.abs(diffY) > 14) {
+        tracking = false; return;
+      }
+    }
+    if (horizontalLock) {
+      dx = diffX;
+      stage.style.transform = `translateX(${dx * 0.45}px)`;
+      stage.style.opacity = String(Math.max(0.55, 1 - Math.abs(dx) / 420));
+    }
+  }, { passive: true });
+
+  stage.addEventListener('touchend', () => {
+    if (!tracking) return;
+    tracking = false;
+    stage.style.transition = `transform var(--anim-speed) ease, opacity var(--anim-speed) ease`;
+    stage.style.transform = 'translateX(0)';
+    stage.style.opacity = '1';
+
+    if (horizontalLock && Math.abs(dx) > 65) {
+      haptic(1);
+      shiftDate(dx < 0 ? 1 : -1, dx < 0 ? 'next' : 'prev');
+    }
+  }, { passive: true });
+})();
 
 function toggleUnlockPast() { unlockedPastDates[currentDateStr] = !unlockedPastDates[currentDateStr]; renderAll(); }
 function saveDayFocus() { state.dayMeta[currentDateStr] = state.dayMeta[currentDateStr] || {}; state.dayMeta[currentDateStr].focus = document.getElementById('dayFocusInput').value; saveAppState(); }
@@ -2570,6 +2869,7 @@ function openSettings() {
   document.getElementById('widgetAlphaVal').textContent = wCfg.alpha ?? 96;
   selectedWidgetBg = wCfg.bgColor || '#FAF7F2';
   const wColors = ['#FAF7F2', '#F2ECE1', '#E8C5B0', '#C7D3B6', '#B5C7D9', '#282420', '#1E1B18'];
+
   buildPalette('widgetBgPalette', selectedWidgetBg, c => { selectedWidgetBg = c; }, wColors);
   document.getElementById('settingsModal').classList.add('open');
 }
