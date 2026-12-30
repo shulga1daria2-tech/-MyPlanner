@@ -3,6 +3,8 @@ package com.myplanner.app
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Paint
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
@@ -76,6 +78,14 @@ class WidgetItemFactory(private val context: Context) : RemoteViewsService.Remot
         views.setTextViewText(R.id.widget_item_time, item.time)
         views.setTextViewText(R.id.widget_item_title, item.title)
         views.setTextViewTextSize(R.id.widget_item_title, TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
+
+        if (item.done) {
+            views.setInt(R.id.widget_item_title, "setPaintFlags", Paint.STRIKE_THRU_TEXT_FLAG or Paint.ANTI_ALIAS_FLAG)
+            views.setTextColor(R.id.widget_item_title, Color.parseColor("#857567"))
+        } else {
+            views.setInt(R.id.widget_item_title, "setPaintFlags", Paint.ANTI_ALIAS_FLAG)
+            views.setTextColor(R.id.widget_item_title, Color.parseColor("#3A2A1E"))
+        }
 
         val fillInIntent = Intent().apply {
             putExtra(PlannerWidget.EXTRA_TASK_ID, item.id)
