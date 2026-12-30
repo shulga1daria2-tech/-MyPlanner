@@ -12,6 +12,7 @@
         android:scaleType="fitXY" />
 
     <LinearLayout
+        android:id="@+id/widget_body_click"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
@@ -26,7 +27,7 @@
 
             <TextView
                 android:id="@+id/widget_prev_week"
-                android:layout_width="28dp"
+                android:layout_width="26dp"
                 android:layout_height="28dp"
                 android:gravity="center"
                 android:text="‹"
@@ -43,11 +44,11 @@
                 android:text="30 декабря, Ср"
                 android:textColor="#4A3525"
                 android:textStyle="bold"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/widget_next_week"
-                android:layout_width="28dp"
+                android:layout_width="26dp"
                 android:layout_height="28dp"
                 android:gravity="center"
                 android:text="›"
@@ -56,15 +57,23 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/widget_quick_note_btn"
-                android:layout_width="wrap_content"
+                android:id="@+id/widget_today_btn"
+                android:layout_width="26dp"
                 android:layout_height="28dp"
                 android:gravity="center"
-                android:paddingHorizontal="8dp"
-                android:layout_marginStart="4dp"
-                android:text="⚡"
-                android:textColor="#B86B43"
-                android:textSize="15sp"
+                android:text="⌂"
+                android:textColor="#857567"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_quick_note_btn"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:gravity="center"
+                android:text="⚡︎"
+                android:textColor="#4A3525"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -72,7 +81,6 @@
                 android:layout_width="28dp"
                 android:layout_height="28dp"
                 android:gravity="center"
-                android:layout_marginStart="2dp"
                 android:text="+"
                 android:textColor="#B86B43"
                 android:textSize="20sp"
