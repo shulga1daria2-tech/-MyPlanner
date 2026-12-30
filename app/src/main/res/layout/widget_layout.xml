@@ -1,53 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FAF7F2"
-    android:padding="12dp">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/widget_title"
+    <ImageView
+        android:id="@+id/widget_bg_img"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Декабрь 2026"
-        android:textColor="#4A3525"
-        android:textStyle="bold"
-        android:textSize="16sp"
-        android:paddingBottom="6dp" />
+        android:layout_height="match_parent"
+        android:src="@drawable/widget_bg"
+        android:scaleType="fitXY" />
 
-    <!-- Полоса недели Пн - Вс -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:background="#F2ECE1"
-        android:padding="6dp"
-        android:layout_marginBottom="8px">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="12dp">
 
-        <TextView android:id="@+id/wd_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Пн" android:textColor="#3A2A1E" android:textSize="12sp" />
-        <TextView android:id="@+id/wd_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Вт" android:textColor="#3A2A1E" android:textSize="12sp" />
-        <TextView android:id="@+id/wd_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Ср" android:textColor="#3A2A1E" android:textSize="12sp" />
-        <TextView android:id="@+id/wd_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Чт" android:textColor="#3A2A1E" android:textSize="12sp" />
-        <TextView android:id="@+id/wd_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Пт" android:textColor="#3A2A1E" android:textSize="12sp" />
-        <TextView android:id="@+id/wd_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Сб" android:textColor="#B86B43" android:textSize="12sp" />
-        <TextView android:id="@+id/wd_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Вс" android:textColor="#B86B43" android:textSize="12sp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="6dp">
+
+            <TextView
+                android:id="@+id/widget_prev_week"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:gravity="center"
+                android:text="‹"
+                android:textColor="#4A3525"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="30 декабря, Ср"
+                android:textColor="#4A3525"
+                android:textStyle="bold"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/widget_next_week"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:gravity="center"
+                android:text="›"
+                android:textColor="#4A3525"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_quick_note_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:layout_marginStart="4dp"
+                android:text="⚡"
+                android:textColor="#B86B43"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_add_task_btn"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:gravity="center"
+                android:layout_marginStart="2dp"
+                android:text="+"
+                android:textColor="#B86B43"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingVertical="4dp"
+            android:layout_marginBottom="6dp">
+
+            <LinearLayout android:id="@+id/wcol_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:padding="2dp">
+                <TextView android:id="@+id/wd_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="Пн" android:textSize="11sp" />
+                <ProgressBar android:id="@+id/wb_0" style="?android:attr/progressBarStyleHorizontal" android:layout_width="26dp" android:layout_height="4dp" android:layout_marginTop="2dp" android:max="100" android:progress="0" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/wcol_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:padding="2dp">
+                <TextView android:id="@+id/wd_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="Вт" android:textSize="11sp" />
+                <ProgressBar android:id="@+id/wb_1" style="?android:attr/progressBarStyleHorizontal" android:layout_width="26dp" android:layout_height="4dp" android:layout_marginTop="2dp" android:max="100" android:progress="0" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/wcol_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:padding="2dp">
+                <TextView android:id="@+id/wd_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="Ср" android:textSize="11sp" />
+                <ProgressBar android:id="@+id/wb_2" style="?android:attr/progressBarStyleHorizontal" android:layout_width="26dp" android:layout_height="4dp" android:layout_marginTop="2dp" android:max="100" android:progress="0" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/wcol_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:padding="2dp">
+                <TextView android:id="@+id/wd_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="Чт" android:textSize="11sp" />
+                <ProgressBar android:id="@+id/wb_3" style="?android:attr/progressBarStyleHorizontal" android:layout_width="26dp" android:layout_height="4dp" android:layout_marginTop="2dp" android:max="100" android:progress="0" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/wcol_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:padding="2dp">
+                <TextView android:id="@+id/wd_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="Пт" android:textSize="11sp" />
+                <ProgressBar android:id="@+id/wb_4" style="?android:attr/progressBarStyleHorizontal" android:layout_width="26dp" android:layout_height="4dp" android:layout_marginTop="2dp" android:max="100" android:progress="0" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/wcol_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:padding="2dp">
+                <TextView android:id="@+id/wd_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="Сб" android:textSize="11sp" />
+                <ProgressBar android:id="@+id/wb_5" style="?android:attr/progressBarStyleHorizontal" android:layout_width="26dp" android:layout_height="4dp" android:layout_marginTop="2dp" android:max="100" android:progress="0" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/wcol_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:padding="2dp">
+                <TextView android:id="@+id/wd_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="Вс" android:textSize="11sp" />
+                <ProgressBar android:id="@+id/wb_6" style="?android:attr/progressBarStyleHorizontal" android:layout_width="26dp" android:layout_height="4dp" android:layout_marginTop="2dp" android:max="100" android:progress="0" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ListView
+            android:id="@+id/widget_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="#E3D9C6"
+            android:dividerHeight="1dp" />
+
+        <TextView
+            android:id="@+id/widget_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="На этот день дел нет"
+            android:textColor="#857567"
+            android:textSize="14sp"
+            android:visibility="gone" />
     </LinearLayout>
-
-    <ListView
-        android:id="@+id/widget_list"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:divider="#E3D9C6"
-        android:dividerHeight="1dp" />
-
-    <TextView
-        android:id="@+id/widget_empty"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="На сегодня дел нет"
-        android:textColor="#857567"
-        android:textSize="15sp"
-        android:visibility="gone" />
-</LinearLayout>
+</FrameLayout>
